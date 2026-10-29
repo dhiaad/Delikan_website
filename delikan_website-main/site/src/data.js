@@ -60,7 +60,7 @@ export const PAGES = [
     desc: 'Parcours, formation et approche',
     title: 'Dr Ibrahim Delikan,',
     em: 'chirurgien-dentiste.',
-    lead: 'Bac +12, quatre diplômes universitaires en implantologie et en parodontologie, vingt ans de formation de Créteil à Nantes puis à Lyon.',
+    lead: 'Diplômé à Damas en 1995, puis huit formations universitaires en France, de Toulouse à Lyon. L’implantologie et la chirurgie au cœur de sa pratique.',
     sections: ['docteur'],
   },
   {
@@ -103,7 +103,7 @@ export const LEGAL = {
   email: null, // adresse e-mail de contact du cabinet
   siret: null, // numéro SIRET du cabinet
   structure: null, // forme d'exercice si société (SELARL, SCM…), sinon laisser null
-  diplome: null, // ex. « Diplôme d'État de docteur en chirurgie dentaire, Université de … (année) »
+  diplome: 'Diplôme de docteur en chirurgie dentaire, faculté dentaire de l’université de Damas (Syrie), 1995',
   ordre: 'Ordre national des chirurgiens-dentistes, conseil départemental des Pyrénées-Orientales',
   directeur: 'Dr Ibrahim Delikan',
   hebergeur: null, // nom, adresse et téléphone de l'hébergeur du site (ex. Netlify, OVH…)
@@ -176,6 +176,7 @@ export const PHOTOS = {
     tips: ['Un membre de l’équipe joue le patient', 'Autorisation écrite de chaque personne visible', 'Aucun écran ni dossier lisible'],
   },
   entree: {
+    ready: true,
     title: 'L’entrée du cabinet',
     format: 'Vertical 4:5',
     brief:
@@ -183,6 +184,7 @@ export const PHOTOS = {
     tips: ['Aucune voiture devant', 'Ciel dégagé', 'Téléphone bien droit'],
   },
   accueil: {
+    ready: true,
     title: 'L’accueil',
     format: 'Vertical 4:5',
     brief: 'Le comptoir d’accueil, rangé, avec si possible la secrétaire souriante derrière.',
@@ -208,6 +210,7 @@ export const PHOTOS = {
     tips: ['Même heure et même lumière que la photo précédente'],
   },
   radio: {
+    ready: true,
     title: 'La radio 3D',
     format: 'Vertical 4:5',
     brief: 'L’appareil de radiographie 3D en entier, porte ouverte, pièce bien éclairée. Si possible, l’écran affiche une image 3D anonyme.',
@@ -220,36 +223,39 @@ export const DOCTOR = {
   chiffres: [
     // Chaque chiffre doit pouvoir être justifié (diplômes) en cas de demande de l'Ordre.
     { n: 'Bac +12', t: 'années d’études supérieures' },
+    { n: '8', t: 'formations universitaires en France, de 2002 à 2023' },
     { n: '4', t: 'diplômes universitaires en implantologie et parodontologie' },
-    { n: '20', t: 'ans de formation continue, de 2003 à 2023' },
-    { n: '3', t: 'universités : Créteil, Nantes et Lyon' },
+    { n: '5', t: 'universités : Toulouse, Bordeaux, Créteil, Nantes et Lyon' },
   ],
   intro:
-    'L’implantologie et la chirurgie dentaire sont au cœur de sa pratique. Formé à l’implantologie chirurgicale dès 2003, le Dr Ibrahim Delikan n’a jamais cessé de se perfectionner : quatre diplômes universitaires en vingt ans, de Créteil à Nantes puis à Lyon.',
+    'Diplômé de la faculté dentaire de Damas en 1995, le Dr Ibrahim Delikan a complété son parcours par huit formations universitaires en France, de Toulouse à Lyon. L’implantologie et la chirurgie dentaire sont au cœur de sa pratique.',
   approche:
-    'Au cabinet de Saint-Estève, il réalise lui-même chaque étape, de la chirurgie à la pose de la dent définitive, et soigne aussi toute la famille au quotidien. Sa règle : expliquer avant d’agir, proposer plusieurs options quand elles existent, et ne jamais presser une décision.',
+    'Au cabinet de Saint-Estève, où vit désormais sa famille, il réalise lui-même chaque étape, de la chirurgie à la pose de la dent définitive, et soigne aussi toute la famille au quotidien. Sa règle : expliquer avant d’agir, proposer plusieurs options quand elles existent, et ne jamais presser une décision.',
+  // Propos du Dr Delikan, reformulés avec lui (à faire valider avant la mise en ligne).
+  citations: [
+    'Je suis implantologue, mais mon premier objectif reste de conserver vos dents naturelles le plus longtemps possible.',
+    'L’urgence dentaire est un droit pour le patient. L’accueillir est un devoir pour le praticien.',
+  ],
   domaines: [
-    { title: 'Implantologie', text: 'Le cœur de sa pratique : trois diplômes universitaires, de la dent unitaire à l’arcade complète.' },
+    { title: 'Implantologie', text: 'Le cœur de sa pratique : quatre formations universitaires, de la dent unitaire à l’arcade complète.' },
     { title: 'Odontologie chirurgicale', text: 'Extractions complexes, dents de sagesse, greffes osseuses et comblements de sinus.' },
     { title: 'Parodontologie', text: 'C.E.S. de l’université de Nantes : gencives, déchaussement, maintenance.' },
-    { title: 'Soins de toute la famille', text: 'Prévention, soins courants, prothèses et blanchiment.' },
+    { title: 'Soins de toute la famille', text: 'Prévention, soins courants, odontologie pédiatrique, prothèses et blanchiment.' },
   ],
 }
 
-// Formations universitaires du Dr Delikan (liste fournie par le cabinet), de la plus récente à la plus ancienne.
+// Formation du Dr Delikan (liste fournie par le praticien), de la plus récente à la plus ancienne.
+// Les dates sont celles qu'il a indiquées ; certaines diffèrent des copies de diplômes fournies : à faire valider.
 export const FORMATIONS = [
   { year: '2023', title: 'D.U. Implantologie orale', school: 'Faculté de médecine de Lyon' },
-  {
-    year: '2021',
-    title: 'D.U. Clinique d’Implantologie et de Parodontologie (DUCIP)',
-    school: 'Faculté de chirurgie dentaire de Lyon',
-  },
-  { year: '2019', title: 'C.E.S. Parodontologie', school: 'Faculté de chirurgie dentaire de Nantes' },
-  {
-    year: '2003',
-    title: 'D.U. Implantologie chirurgicale orale et maxillo-faciale',
-    school: 'Faculté de médecine de Créteil',
-  },
+  { year: '2021', title: 'D.U. Implantologie et parodontologie', school: 'Faculté dentaire de Lyon' },
+  { year: '2019', title: 'C.E.S. Parodontologie', school: 'Faculté dentaire de Nantes' },
+  { year: '2018', title: 'Attestation universitaire en implantologie orale', school: 'Faculté dentaire de Nantes' },
+  { year: '2004', title: 'D.I.U. Odontologie pédiatrique approfondie', school: 'Faculté dentaire de Bordeaux' },
+  { year: '2003', title: 'D.U. Implantologie orale et maxillo-faciale', school: 'Faculté de médecine de Créteil' },
+  { year: '2003', title: 'C.E.S. Biomatériaux', school: 'Faculté dentaire de Toulouse' },
+  { year: '2002', title: 'D.U. Pathologie bucco-faciale', school: 'Faculté de médecine de Toulouse' },
+  { year: '1995', title: 'Diplôme de docteur en chirurgie dentaire', school: 'Faculté dentaire de Damas (Syrie)' },
 ]
 
 // Qualifications vérifiables (annuaire santé.fr, Assurance Maladie).

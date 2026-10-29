@@ -607,14 +607,21 @@ if (FILM) {
   titaniumGold.envMapIntensity = 1.1
   titaniumGold.roughness = 0.22
   bloom.threshold = 0.95
+  // Rotation : départ arrêté (le temps du raccord avec la vidéo), accélération douce, puis vitesse constante
+  // d'un tour en SPIN secondes. ?loop rend ce tour complet à partir de la pose finale : il se répète sans couture
+  // et prend le relais du film, l'implant continue de tourner doucement.
+  const SPIN = Number(params.get('spin') || 16)
+  const w = (Math.PI * 2) / SPIN
+  const ramp = (x) => (x < 0.9 ? 0 : x < 3.4 ? (x - 0.9) ** 2 / (2 * 2.5) : 2.5 / 2 + (x - 3.4))
+  const LOOP = params.has('loop')
   window.renderFrame = (t) => {
-    const s = t * DUR
+    const s = LOOP ? DUR : t * DUR
     const move = smooth((s - 0.9) / 4.3)
     const drop = out((s - 1.25) / 2.15)
     layout(0)
     parts.crown.position.y = THREE.MathUtils.lerp(BODY_LEN + 34, LAYOUT.assembled.crown, drop)
     parts.crown.rotation.y = 0.8 * (1 - drop)
-    model.rotation.y = -Math.PI / 2 + 1.25 * move
+    model.rotation.y = -Math.PI / 2 + w * ramp(s) + (LOOP ? Math.PI * 2 * t : 0)
     const vis = THREE.MathUtils.lerp(vis0, 37, move)
     const ty = THREE.MathUtils.lerp(ty0, 10.4, move)
     const phi = THREE.MathUtils.lerp(0.05, 0.27, move)
@@ -629,7 +636,7 @@ if (FILM) {
     rimGold.intensity = 340 + 140 * glint
     dustMat.opacity = 0.45
     bokeh.uniforms.aperture.value = 0
-    film.uniforms.time.value = 1 + s * 3
+    film.uniforms.time.value = 1 + (LOOP ? t * SPIN : s) * 3
     composer.render()
   }
   window.__ready = true

@@ -45,6 +45,12 @@ export function scrollToId(id) {
   else target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
 }
 
+// Place la page à une position précise, sans animation (sert à recaler le défilement sans saut visible).
+export function scrollToNow(y) {
+  if (lenis) lenis.scrollTo(y, { immediate: true, force: true })
+  window.scrollTo(0, y)
+}
+
 // Remonte en haut sans animation (changement de page).
 export function scrollToTopNow() {
   if (lenis) lenis.scrollTo(0, { immediate: true, force: true })

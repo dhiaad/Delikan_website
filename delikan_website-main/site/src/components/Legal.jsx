@@ -82,8 +82,8 @@ export function Mentions() {
         <Block title="Contenus et propriété intellectuelle">
           <p>
             Les textes, le logo et les éléments graphiques de ce site sont la propriété du cabinet. Toute reproduction
-            sans autorisation est interdite. {LEGAL.conception} Les polices utilisées (Bodoni Moda, Montserrat) sont
-            distribuées sous licence libre SIL Open Font License.
+            sans autorisation est interdite. {LEGAL.conception} Les polices utilisées (Inter Tight, Oswald, JetBrains Mono,
+            Bodoni Moda) sont distribuées sous licence libre SIL Open Font License.
           </p>
           <p>
             Les informations de ce site sont données à titre général et ne remplacent pas une consultation. Elles ne

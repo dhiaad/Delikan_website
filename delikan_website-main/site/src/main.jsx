@@ -1,24 +1,15 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 // Polices hébergées avec le site (aucun appel à Google Fonts : pas de transfert d'adresse IP à un tiers).
-import '@fontsource-variable/bodoni-moda/opsz.css'
+import '@fontsource-variable/inter-tight/wght.css'
+import '@fontsource-variable/oswald/wght.css'
+import '@fontsource/jetbrains-mono/500.css'
 import '@fontsource-variable/bodoni-moda/opsz-italic.css'
-import '@fontsource/montserrat/latin-300.css'
-import '@fontsource/montserrat/latin-400.css'
-import '@fontsource/montserrat/latin-500.css'
-import '@fontsource/montserrat/latin-600.css'
-import './index.css'
-import './theme.css'
-import './pages.css'
-import './flows.css'
-import './polish.css'
 import './arch.css'
-import './legal.css'
-import './details.css'
-import './film.css'
-import './refonte.css'
-import App from './App.jsx'
+import './v2/v2.css'
+import App from './v2/App.jsx'
 
+// Version 2 (branche nouvelle-version). La version précédente reste dans src/App.jsx et la branche main.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
