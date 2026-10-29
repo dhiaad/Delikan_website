@@ -51,7 +51,7 @@ export const PAGES = [
     title: 'Implantologie',
     em: '& chirurgie.',
     lead: 'Remplacer une ou plusieurs dents par des implants, de l’étude du cas jusqu’au suivi, chirurgie comprise.',
-    sections: ['implants'],
+    sections: ['film', 'implants'],
   },
   {
     id: 'docteur',
@@ -140,6 +140,7 @@ export const SECTIONS = [
   { id: 'engagements', label: 'Nos engagements', desc: 'Hygiène, transparence, suivi dans la durée' },
   { id: 'etapes', label: 'Votre première visite', desc: 'Du rendez-vous au plan de traitement' },
   { id: 'soins', label: 'Les soins', desc: 'Implants, chirurgie et soins' },
+  { id: 'film', label: 'L’implant en images', desc: 'De la racine à la dent, en trois pièces' },
   { id: 'implants', label: 'Le traitement', desc: 'Avantages et étapes' },
   { id: 'docteur', label: 'Le praticien', desc: 'Parcours et formation' },
   { id: 'infos', label: 'Nous trouver', desc: 'Horaires, plan d’accès, téléphone' },
@@ -167,6 +168,7 @@ export const PHOTOS = {
     tips: ['Photographe conseillé', 'Costume ajusté, sans cravate voyante', 'Pas de flash direct'],
   },
   hero: {
+    ready: true,
     title: 'Le praticien au travail',
     format: 'Horizontal 16:9',
     brief:

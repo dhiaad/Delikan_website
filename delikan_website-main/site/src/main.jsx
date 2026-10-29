@@ -15,6 +15,8 @@ import './polish.css'
 import './arch.css'
 import './legal.css'
 import './details.css'
+import './film.css'
+import './refonte.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(

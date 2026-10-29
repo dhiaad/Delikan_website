@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+  <linearGradient id="ti" x1="0" x2="1">
+    <stop offset="0" stop-color="#2a2f35"/><stop offset=".35" stop-color="#a9b2bb"/>
+    <stop offset=".55" stop-color="#e3e8ec"/><stop offset=".8" stop-color="#6c757e"/><stop offset="1" stop-color="#22272c"/>
+  </linearGradient>
+  <linearGradient id="tiDark" x1="0" x2="1">
+    <stop offset="0" stop-color="#1c2025"/><stop offset=".5" stop-color="#7d8790"/><stop offset="1" stop-color="#1a1e22"/>
+  </linearGradient>
+  <linearGradient id="ceram" x1="0" x2="1" y1="0" y2="1">
+    <stop offset="0" stop-color="#fbfaf6"/><stop offset=".6" stop-color="#e6ddcf"/><stop offset="1" stop-color="#b9ac98"/>
+  </linearGradient>
+  <radialGradient id="bgGlow" cx=".5" cy=".45" r=".6">
+    <stop offset="0" stop-color="#1b2229"/><stop offset="1" stop-color="#07090b"/>
+  </radialGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#6fd3e8" stroke-opacity=".06" stroke-width="1"/>
+  </pattern>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#d4b06f" stroke-opacity=".55" stroke-width="1.4"/>
+  </pattern>
+  <pattern id="spongy" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="7" r="4" fill="none" stroke="#c9b48c" stroke-opacity=".28"/>
+    <circle cx="19" cy="17" r="5" fill="none" stroke="#c9b48c" stroke-opacity=".22"/>
+    <circle cx="20" cy="4" r="2" fill="none" stroke="#c9b48c" stroke-opacity=".2"/>
+  </pattern>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+</defs><rect width="800" height="1000" fill="url(#bgGlow)"/>
+<rect width="800" height="1000" fill="url(#grid)"/>
+<g font-family="'Segoe UI', 'Montserrat', Arial, sans-serif">
+  <text x="40" y="54" fill="#d4b06f" font-size="13" letter-spacing="4">PROPOSITION B</text>
+  <text x="40" y="84" fill="#eef2f4" font-size="26" font-weight="300" letter-spacing="1">En place dans la mâchoire</text>
+  <line x1="40" y1="100" x2="140" y2="100" stroke="#d4b06f" stroke-width="1"/>
+</g>
+<g stroke="#6fd3e8" stroke-opacity=".35" fill="none">
+  <path d="M20 20h40M20 20v40M780 20h-40M780 20v40M20 980h40M20 980v-40M780 980h-40M780 980v-40"/>
+</g><path d="M120 470 Q400 440 680 470 L680 520 L120 520 Z" fill="#c4707a" fill-opacity=".22" stroke="#e39aa2" stroke-opacity=".5"/><path d="M120 520 L680 520 L680 560 L120 560 Z" fill="#e9dcc3" fill-opacity=".12" stroke="#c9b48c" stroke-opacity=".5"/><path d="M120 560 L680 560 L680 900 Q400 940 120 900 Z" fill="url(#spongy)" stroke="#c9b48c" stroke-opacity=".35"/><ellipse cx="400" cy="600" rx="160" ry="300" fill="#6fd3e8" opacity=".08" filter="url(#soft)"/><g><path d="M339.0 465 C319.0 417.75 325.0 363.75 339.0 344 Q355.0 322 376.0 340 Q400 326 424.0 340 Q445.0 322 461.0 344 C475.0 363.75 481.0 417.75 461.0 465 Z" fill="url(#ceram)" stroke="#d4b06f" stroke-width="1.2"/><path d="M355.0 360 Q347.5 397.5 362.5 445" stroke="#ffffff" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/></g><g><path d="M383 455 L417 455 L421 495.3 L434 503.3 L430 508 L420 520 L380 520 L370 508 L366 503.3 L379 495.3 Z" fill="url(#ti)" stroke="#d4b06f" stroke-width="1.2"/><ellipse cx="400" cy="455" rx="11" ry="4" fill="#0b0e11" stroke="#d4b06f" stroke-opacity=".6"/><rect x="386" y="520" width="28" height="18" rx="2" fill="url(#tiDark)" stroke="#d4b06f" stroke-width="1"/></g><g><path d="M366.0 520.0 L366.0 546.0 L359.1 556.0 L367.1 567.0 L359.7 573.0 L367.7 584.0 L360.3 590.0 L368.3 601.0 L360.9 607.0 L368.9 618.0 L361.5 624.0 L369.5 635.0 L362.1 641.0 L370.1 652.0 L362.7 658.0 L370.7 669.0 L363.3 675.0 L371.3 686.0 L363.9 692.0 L371.9 703.0 L364.5 709.0 L372.5 720.0 L365.1 726.0 L373.1 737.0 L365.8 743.0 L373.8 754.0 L383.2 792.0 Q400 810 416.8 792 L426.2 754.0 L434.2 743.0 L426.9 737.0 L434.9 726.0 L427.5 720.0 L435.5 709.0 L428.1 703.0 L436.1 692.0 L428.7 686.0 L436.7 675.0 L429.3 669.0 L437.3 658.0 L429.9 652.0 L437.9 641.0 L430.5 635.0 L438.5 624.0 L431.1 618.0 L439.1 607.0 L431.7 601.0 L439.7 590.0 L432.3 584.0 L440.3 573.0 L432.9 567.0 L440.9 556.0 L434.0 546.0 L434.0 520.0 Z" fill="url(#ti)" stroke="#d4b06f" stroke-width="1.2"/><path d="M359.1 556.0 Q400 565.3 432.9 567.0" stroke="#0b0e11" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M359.7 573.0 Q400 582.3 432.3 584.0" stroke="#0b0e11" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M360.3 590.0 Q400 599.3 431.7 601.0" stroke="#0b0e11" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M360.9 607.0 Q400 616.3 431.1 618.0" stroke="#0b0e11" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M361.5 624.0 Q400 633.3 430.5 635.0" stroke="#0b0e11" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M362.1 641.0 Q400 650.3 429.9 652.0" stroke="#0b0e11" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M362.7 658.0 Q400 667.3 429.3 669.0" stroke="#0b0e11" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M363.3 675.0 Q400 684.3 428.7 686.0" stroke="#0b0e11" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M363.9 692.0 Q400 701.3 428.1 703.0" stroke="#0b0e11" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M364.5 709.0 Q400 718.3 427.5 720.0" stroke="#0b0e11" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M365.1 726.0 Q400 735.3 426.9 737.0" stroke="#0b0e11" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M365.8 743.0 Q400 752.3 426.2 754.0" stroke="#0b0e11" stroke-opacity=".55" stroke-width="2" fill="none"/><path d="M406 710 L402 794" stroke="#0b0e11" stroke-opacity=".6" stroke-width="3"/></g><g font-family="'Segoe UI', 'Montserrat', Arial, sans-serif">
+  <circle cx="340" cy="400" r="4" fill="#6fd3e8" filter="url(#glow)"/>
+  <path d="M340 400 L260 360 L230 360" stroke="#6fd3e8" stroke-opacity=".7" fill="none"/>
+  <circle cx="230" cy="360" r="11" fill="#0b0e11" stroke="#d4b06f"/>
+  <text x="230" y="364" fill="#d4b06f" font-size="11" text-anchor="middle">01</text>
+  <text x="210" y="358" fill="#eef2f4" font-size="15" text-anchor="end">Couronne</text>
+  <text x="210" y="376" fill="#8e9aa4" font-size="11" text-anchor="end">céramique</text>
+</g><g font-family="'Segoe UI', 'Montserrat', Arial, sans-serif">
+  <circle cx="470" cy="490" r="4" fill="#6fd3e8" filter="url(#glow)"/>
+  <path d="M470 490 L530 430 L560 430" stroke="#6fd3e8" stroke-opacity=".7" fill="none"/>
+  <circle cx="560" cy="430" r="11" fill="#0b0e11" stroke="#d4b06f"/>
+  <text x="560" y="434" fill="#d4b06f" font-size="11" text-anchor="middle">02</text>
+  <text x="580" y="428" fill="#eef2f4" font-size="15" text-anchor="start">Gencive</text>
+  <text x="580" y="446" fill="#8e9aa4" font-size="11" text-anchor="start">se referme autour du pilier</text>
+</g><g font-family="'Segoe UI', 'Montserrat', Arial, sans-serif">
+  <circle cx="366" cy="540" r="4" fill="#6fd3e8" filter="url(#glow)"/>
+  <path d="M366 540 L260 545 L230 545" stroke="#6fd3e8" stroke-opacity=".7" fill="none"/>
+  <circle cx="230" cy="545" r="11" fill="#0b0e11" stroke="#d4b06f"/>
+  <text x="230" y="549" fill="#d4b06f" font-size="11" text-anchor="middle">03</text>
+  <text x="210" y="543" fill="#eef2f4" font-size="15" text-anchor="end">Os cortical</text>
+  <text x="210" y="561" fill="#8e9aa4" font-size="11" text-anchor="end">couche dure, stabilité initiale</text>
+</g><g font-family="'Segoe UI', 'Montserrat', Arial, sans-serif">
+  <circle cx="440" cy="680" r="4" fill="#6fd3e8" filter="url(#glow)"/>
+  <path d="M440 680 L530 650 L560 650" stroke="#6fd3e8" stroke-opacity=".7" fill="none"/>
+  <circle cx="560" cy="650" r="11" fill="#0b0e11" stroke="#d4b06f"/>
+  <text x="560" y="654" fill="#d4b06f" font-size="11" text-anchor="middle">04</text>
+  <text x="580" y="648" fill="#eef2f4" font-size="15" text-anchor="start">Ostéo-intégration</text>
+  <text x="580" y="666" fill="#8e9aa4" font-size="11" text-anchor="start">l’os se lie au titane</text>
+</g><g font-family="'Segoe UI', 'Montserrat', Arial, sans-serif">
+  <circle cx="380" cy="790" r="4" fill="#6fd3e8" filter="url(#glow)"/>
+  <path d="M380 790 L260 800 L230 800" stroke="#6fd3e8" stroke-opacity=".7" fill="none"/>
+  <circle cx="230" cy="800" r="11" fill="#0b0e11" stroke="#d4b06f"/>
+  <text x="230" y="804" fill="#d4b06f" font-size="11" text-anchor="middle">05</text>
+  <text x="210" y="798" fill="#eef2f4" font-size="15" text-anchor="end">Os spongieux</text>
+  <text x="210" y="816" fill="#8e9aa4" font-size="11" text-anchor="end">irrigué, cicatrisation</text>
+</g></svg>
