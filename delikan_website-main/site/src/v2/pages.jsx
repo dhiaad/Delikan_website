@@ -19,11 +19,12 @@ import MapConsent from '../components/MapConsent'
 import { Mentions, Confidentialite, Cgu } from '../components/Legal'
 import { BookBtn, Btn, Split, Tag } from './ui'
 import { Faq, Journey, More, Quotes, Visit } from './scenes'
-import { FilmPlayer, Space } from './media'
+import { Space } from './media'
 
 // La dentition 3D (Three.js) n'est chargée que sur la page du cabinet, et seulement quand sa section approche :
 // le premier écran s'affiche sans attendre ce module plus lourd.
 const Denture3D = lazy(() => import('./Denture3D'))
+const Implant3D = lazy(() => import('./Implant3D'))
 function WhenNear({ children }) {
   const ref = useRef(null)
   const [near, setNear] = useState(false)
@@ -210,6 +211,7 @@ const PARTS = [
 ]
 
 export function Implantologie({ page }) {
+  const [part, setPart] = useState(-1) // pièce mise en avant dans le modèle 3D, au survol de sa description
   return (
     <>
       <PageHead page={page}>
@@ -225,7 +227,7 @@ export function Implantologie({ page }) {
               </h2>
               <ol className="rows rows--tight">
                 {PARTS.map(([t, x], i) => (
-                  <li key={t} data-reveal>
+                  <li key={t} data-reveal onMouseEnter={() => setPart(i)} onMouseLeave={() => setPart(-1)}>
                     <span className="rows__n">{String(i + 1).padStart(2, '0')}</span>
                     <strong>{t}</strong>
                     <p>{x}</p>
@@ -233,7 +235,16 @@ export function Implantologie({ page }) {
                 ))}
               </ol>
             </div>
-            <FilmPlayer />
+            <figure className="implant-fig">
+              <WhenNear>
+                <Suspense fallback={null}>
+                  <Implant3D active={part} />
+                </Suspense>
+              </WhenNear>
+              <figcaption>
+                <Tag>Tournez dans tous les sens · attrapez une pièce</Tag>
+              </figcaption>
+            </figure>
           </div>
         </Split>
       </section>

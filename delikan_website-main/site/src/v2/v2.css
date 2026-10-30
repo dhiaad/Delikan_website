@@ -1282,55 +1282,7 @@ main:focus {
   gap: clamp(32px, 5vw, 90px);
   align-items: center;
 }
-.film2 {
-  margin: 0;
-}
-.film2__frame {
-  position: relative;
-  height: min(78vh, 720px);
-  aspect-ratio: 9 / 16;
-  overflow: hidden;
-  border-radius: 4px;
-  background: #0a0807;
-}
-.film2__frame video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.film2__progress {
-  position: absolute;
-  left: 16px;
-  right: 70px;
-  bottom: 31px;
-  height: 1px;
-  background: rgba(232, 230, 223, 0.18);
-}
-.film2__progress span {
-  display: block;
-  height: 100%;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-.film2__toggle {
-  position: absolute;
-  right: 14px;
-  bottom: 12px;
-  width: 42px;
-  height: 42px;
-  border: 1px solid rgba(232, 230, 223, 0.4);
-  border-radius: 4px;
-  background: rgba(15, 14, 12, 0.5);
-  color: var(--stone);
-  cursor: pointer;
-}
-.film2 figcaption {
-  margin-top: 14px;
-  font: 500 0.68rem var(--mono);
-  text-transform: uppercase;
-  color: var(--mute-2);
-}
+
 
 /* Cartes (avantages, domaines). */
 .benefits,
@@ -1727,10 +1679,6 @@ main:focus {
   }
   .soins2__tag {
     display: none;
-  }
-  .film2__frame {
-    width: min(100%, 420px);
-    height: auto;
   }
   .rows li,
   .timeline li {
@@ -2968,5 +2916,70 @@ picture {
   }
   .visit__bar {
     display: none;
+  }
+}
+
+/* Implantologie · implant en 3D, en trois pièces flottantes (remplace le film). */
+.implant-fig {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.implant-fig > div {
+  width: 100%;
+}
+.implant3d {
+  position: relative;
+  height: min(78vh, 720px);
+  aspect-ratio: 9 / 14;
+  margin-inline: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.implant3d:active {
+  cursor: grabbing;
+}
+.implant3d:focus-visible {
+  outline: 1px dashed var(--gold);
+  outline-offset: 6px;
+}
+.implant3d canvas {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Halo chaud très doux derrière les pièces. */
+.implant3d__halo {
+  position: absolute;
+  inset: 12% 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(191, 159, 108, 0.16), rgba(191, 159, 108, 0) 100%);
+  pointer-events: none;
+}
+.implant-fig figcaption .tag {
+  color: var(--mute-2);
+}
+/* Rangées des trois pièces : survolées, elles mettent leur pièce en avant dans le modèle. */
+.film-sec .rows li {
+  transition: opacity 0.4s;
+}
+@media (hover: hover) {
+  .film-sec .rows:hover li:not(:hover) {
+    opacity: 0.45;
+  }
+}
+@media (max-width: 899px) {
+  .implant-fig {
+    width: min(100%, 440px);
+    justify-self: center;
+  }
+  .implant3d {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
   }
 }
