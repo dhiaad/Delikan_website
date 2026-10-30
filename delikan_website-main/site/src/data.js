@@ -1,3 +1,12 @@
+// Mise en ligne : adresse du site (sitemap, image de partage, liens canoniques) et outil de mesure d'audience.
+// À compléter avant la publication.
+export const SITE = {
+  url: null, // ex. 'https://www.cabinet-delikan.fr' — l'adresse définitive du site, sans « / » final
+  // Mesure d'audience respectueuse de la vie privée, chargée seulement après accord dans la bannière cookies.
+  // Plausible : { provider: 'plausible', domain: 'cabinet-delikan.fr' } ; Matomo : { provider: 'matomo', url, siteId }.
+  analytics: null,
+}
+
 export const CABINET = {
   name: 'DELIKAN',
   doctor: 'Dr Ibrahim Delikan',
@@ -19,12 +28,14 @@ export const CABINET = {
 export const PAGES = [
   {
     id: 'accueil',
+    seo: 'Cabinet dentaire du Dr Ibrahim Delikan à Saint-Estève (66240) : implantologie, chirurgie dentaire, parodontologie et soins pour toute la famille. Rendez-vous sur Doctolib ou au 04 48 22 14 24.',
     label: 'Accueil',
     desc: 'Le cabinet en un coup d’œil',
     sections: ['bienvenue', 'explorer'],
   },
   {
     id: 'cabinet',
+    seo: 'Le cabinet dentaire de Saint-Estève : deux salles de soins, radio 3D et empreinte numérique sur place, nos engagements et le déroulement de votre première visite.',
     label: 'Le cabinet',
     bar: 'Le cabinet',
     desc: 'Les lieux, nos engagements, votre première visite',
@@ -35,6 +46,7 @@ export const PAGES = [
   },
   {
     id: 'soins',
+    seo: 'Implantologie, chirurgie, greffe osseuse, parodontologie, prothèses, soins conservateurs, blanchiment et prévention : les soins du cabinet dentaire du Dr Delikan à Saint-Estève.',
     label: 'Les soins',
     bar: 'Soins',
     desc: 'Implants, chirurgie et soins de la famille',
@@ -45,6 +57,7 @@ export const PAGES = [
   },
   {
     id: 'implantologie',
+    seo: 'Remplacer une ou plusieurs dents par des implants à Saint-Estève : bilan en 3D, plan de traitement et devis, pose de l’implant, couronne et suivi, réalisés au cabinet.',
     label: 'Implantologie',
     bar: 'Implantologie',
     desc: 'Le traitement implantaire, pas à pas',
@@ -55,6 +68,7 @@ export const PAGES = [
   },
   {
     id: 'docteur',
+    seo: 'Dr Ibrahim Delikan, chirurgien-dentiste à Saint-Estève : diplômé en 1995, huit formations universitaires en France, implantologie et chirurgie au cœur de sa pratique.',
     label: 'Dr Delikan',
     bar: 'Dr Delikan',
     desc: 'Parcours, formation et approche',
@@ -65,6 +79,7 @@ export const PAGES = [
   },
   {
     id: 'contact',
+    seo: 'Horaires, adresse, accès et prise de rendez-vous du cabinet dentaire du Dr Delikan à Saint-Estève, honoraires et réponses aux questions fréquentes.',
     label: 'Contact',
     bar: 'Contact',
     desc: 'Horaires, accès, honoraires, questions fréquentes',
@@ -76,6 +91,7 @@ export const PAGES = [
   // Pages légales : accessibles depuis le pied de page, absentes de la barre et du menu.
   {
     id: 'mentions-legales',
+    seo: 'Mentions légales du site du cabinet dentaire du Dr Ibrahim Delikan, chirurgien-dentiste à Saint-Estève.',
     hidden: true,
     label: 'Mentions légales',
     desc: 'Éditeur, hébergeur, règles professionnelles',
@@ -86,6 +102,7 @@ export const PAGES = [
   },
   {
     id: 'confidentialite',
+    seo: 'Politique de confidentialité (RGPD) et cookies du site du cabinet dentaire du Dr Ibrahim Delikan.',
     hidden: true,
     label: 'Confidentialité',
     desc: 'Données personnelles et cookies',
@@ -93,6 +110,17 @@ export const PAGES = [
     em: '& cookies.',
     lead: 'Ce site ne collecte aucune donnée de santé et ne dépose aucun cookie sans votre accord.',
     sections: ['confidentialite'],
+  },
+  {
+    id: 'cgu',
+    seo: 'Conditions générales d’utilisation du site du cabinet dentaire du Dr Ibrahim Delikan à Saint-Estève.',
+    hidden: true,
+    label: 'Conditions d’utilisation',
+    desc: 'Règles d’utilisation du site',
+    title: 'Conditions',
+    em: 'd’utilisation.',
+    lead: 'Les règles qui encadrent la consultation de ce site d’information du cabinet dentaire.',
+    sections: ['cgu'],
   },
 ]
 // Pages visibles dans la navigation (menu, cartes de l'accueil, page suivante).
@@ -148,6 +176,7 @@ export const SECTIONS = [
   { id: 'faq', label: 'Questions fréquentes', desc: 'Remboursements, urgences, implants' },
   { id: 'mentions', label: 'Mentions légales', desc: '' },
   { id: 'confidentialite', label: 'Confidentialité', desc: '' },
+  { id: 'cgu', label: 'Conditions d’utilisation', desc: '' },
 ]
 
 export const pageOf = (sectionId) => PAGES.find((p) => p.sections.includes(sectionId)) || PAGES[0]
@@ -469,12 +498,12 @@ export const FAQ = [
 
 // `img` correspond aux fichiers générés par scripts/optimize-images.mjs.
 export const VISITE = [
-  { img: 'entree', title: 'L’entrée', text: 'Un cabinet au calme, à l’ombre des arbres, facile d’accès.' },
-  { img: 'accueil', title: 'L’accueil', text: 'Notre équipe vous reçoit et répond à toutes vos questions.' },
-  { img: 'attente', title: 'La salle d’attente', text: 'Un espace chaleureux pour patienter en toute sérénité.' },
-  { img: 'soins-2', title: 'La salle de soins', text: 'Un équipement moderne dans un environnement lumineux.' },
-  { img: 'soins-1', title: 'Le second fauteuil', text: 'Deux salles de soins pour mieux vous recevoir.' },
-  { img: 'radio', title: 'La radio 3D', text: 'Une imagerie en trois dimensions sur place, pour un diagnostic précis.' },
+  { img: 'entree', alt: 'L’entrée du cabinet dentaire, avec la plaque du Dr Ibrahim Delikan, sous les arbres', title: 'L’entrée', text: 'Un cabinet au calme, à l’ombre des arbres, facile d’accès.' },
+  { img: 'accueil', alt: 'La secrétaire du cabinet à l’accueil, au téléphone', title: 'L’accueil', text: 'Notre équipe vous reçoit et répond à toutes vos questions.' },
+  { img: 'attente', alt: 'La salle d’attente lumineuse, avec ses fauteuils et sa table basse', title: 'La salle d’attente', text: 'Un espace chaleureux pour patienter en toute sérénité.' },
+  { img: 'soins-2', alt: 'La salle de soins : fauteuil dentaire, poste de travail et écran', title: 'La salle de soins', text: 'Un équipement moderne dans un environnement lumineux.' },
+  { img: 'soins-1', alt: 'La seconde salle de soins du cabinet', title: 'Le second fauteuil', text: 'Deux salles de soins pour mieux vous recevoir.' },
+  { img: 'radio', alt: 'L’appareil de radiographie 3D du cabinet, avec une radio panoramique à l’écran', title: 'La radio 3D', text: 'Une imagerie en trois dimensions sur place, pour un diagnostic précis.' },
 ]
 
 export const ETAPES = [

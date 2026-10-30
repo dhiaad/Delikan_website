@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   CABINET,
   DOCTOR,
@@ -17,13 +17,26 @@ import {
 import { linkProps } from '../router'
 import { scrollToId } from '../smoothScroll'
 import Picture from '../components/Picture'
-import Arch3D from '../components/Arch3D'
 import MapConsent from '../components/MapConsent'
 import Todo from '../components/Todo'
-import { Mentions, Confidentialite } from '../components/Legal'
+import { Mentions, Confidentialite, Cgu } from '../components/Legal'
 import { BookBtn, Btn, Split, Tag } from './ui'
 import { Faq, Journey, More, Quotes } from './scenes'
 import { FilmPlayer } from './media'
+
+// La dentition 3D (Three.js) n'est chargée que sur la page du cabinet, et seulement quand sa section approche :
+// le premier écran s'affiche sans attendre ce module plus lourd.
+const Denture3D = lazy(() => import('./Denture3D'))
+function WhenNear({ children }) {
+  const ref = useRef(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setNear(true), io.disconnect()), { rootMargin: '400px 0px' })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [])
+  return <div ref={ref}>{near && children}</div>
+}
 
 // En-tête des pages intérieures : fil d'Ariane et introduction à gauche, très grand titre à droite.
 export function PageHead({ page, children }) {
@@ -35,7 +48,8 @@ export function PageHead({ page, children }) {
             <Tag className="phead__crumbs">
               <a {...linkProps('accueil')}>Accueil</a> / {page.label}
             </Tag>
-            <p data-reveal>{page.lead}</p>
+            {/* Premier écran : affiché tout de suite, sans animation (chargement perçu plus rapide). */}
+            <p>{page.lead}</p>
             <div data-reveal data-delay="0.1">
               <BookBtn />
             </div>
@@ -92,7 +106,7 @@ export function Cabinet({ page }) {
           {VISITE.map((v, i) => (
             <figure key={v.img} className={`gallery__item gallery__item--${i % 3}`} data-reveal data-delay={(i % 3) * 0.08}>
               <div className="gallery__img">
-                <Picture name={v.img} alt={v.title} sizes="(min-width: 900px) 32vw, 90vw" />
+                <Picture name={v.img} alt={v.alt || v.title} sizes="(min-width: 900px) 32vw, 90vw" />
               </div>
               <figcaption>
                 <Tag>{String(i + 1).padStart(2, '0')} / {String(VISITE.length).padStart(2, '0')}</Tag>
@@ -110,7 +124,11 @@ export function Cabinet({ page }) {
             <div className="engage__aside">
               <Tag dot>Nos engagements</Tag>
               <div className="engage__arch">
-                <Arch3D />
+                <WhenNear>
+                  <Suspense fallback={null}>
+                    <Denture3D />
+                  </Suspense>
+                </WhenNear>
               </div>
             </div>
           }
@@ -253,7 +271,7 @@ export function Implantologie({ page }) {
         </h2>
         <Journey steps={FOCUS.etapes} />
         <div className="parcours__cta" data-reveal>
-          <BookBtn variant="light">Prendre rendez-vous pour un bilan</BookBtn>
+          <BookBtn variant="light" />
         </div>
       </section>
     </>
@@ -375,7 +393,7 @@ export function Contact({ page }) {
               <Tag paren>Rendez-vous</Tag>
               <p>Réservez en ligne, ou appelez le secrétariat. Les consultations se font uniquement sur rendez-vous.</p>
               <div className="contact2__btns">
-                <BookBtn>Réserver sur Doctolib</BookBtn>
+                <BookBtn />
                 <Btn href={CABINET.phoneHref} variant="line">
                   {CABINET.phone}
                 </Btn>
@@ -471,7 +489,44 @@ export function Legal({ page }) {
   return (
     <>
       <PageHead page={page} />
-      <div className="legal2">{page.id === 'mentions-legales' ? <Mentions /> : <Confidentialite />}</div>
+      <div className="legal2">
+        {page.id === 'mentions-legales' ? <Mentions /> : page.id === 'cgu' ? <Cgu /> : <Confidentialite />}
+      </div>
     </>
+  )
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+
+// Page introuvable : on propose les pages du site plutôt qu'une impasse.
+export function NotFound({ page }) {
+  return (
+    <>
+      <PageHead page={page}>
+        <Toc404 />
+      </PageHead>
+    </>
+  )
+}
+
+function Toc404() {
+  const pages = [
+    ['accueil', 'Accueil'],
+    ['cabinet', 'Le cabinet'],
+    ['soins', 'Les soins'],
+    ['implantologie', 'Implantologie'],
+    ['docteur', 'Dr Delikan'],
+    ['contact', 'Contact & accès'],
+  ]
+  return (
+    <nav className="toc2" aria-label="Pages du site" data-reveal>
+      {pages.map(([id, label], i) => (
+        <a key={id} {...linkProps(id)}>
+          <span>{String(i + 1).padStart(2, '0')}</span>
+          {label}
+          <i aria-hidden>→</i>
+        </a>
+      ))}
+    </nav>
   )
 }

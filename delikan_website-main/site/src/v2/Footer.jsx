@@ -36,7 +36,7 @@ export default function Footer() {
             <span>→ d’en parler.</span>
           </h2>
           <div className="cta__actions" data-reveal>
-            <BookBtn variant="light">Prendre rendez-vous</BookBtn>
+            <BookBtn variant="light" />
             <Btn href={CABINET.phoneHref} variant="ghost" arrow="↗">
               {CABINET.phone}
             </Btn>
@@ -58,7 +58,7 @@ export default function Footer() {
               </a>
             ))}
             <a href={CABINET.doctolib} target="_blank" rel="noreferrer">
-              Rendez-vous ↗
+              Prendre rendez-vous ↗
             </a>
           </nav>
 
@@ -146,8 +146,12 @@ export default function Footer() {
           </span>
           <nav className="foot__legal" aria-label="Informations légales">
             <a {...linkProps('mentions-legales')}>Mentions légales</a>
-            <a {...linkProps('confidentialite')}>Confidentialité</a>
+            <a {...linkProps('confidentialite')}>Confidentialité (RGPD)</a>
+            <a {...linkProps('cgu')}>CGU</a>
             <a {...linkProps('contact', 'honoraires')}>Honoraires</a>
+            <button type="button" className="foot__cookies" onClick={() => window.dispatchEvent(new Event('consent:open'))}>
+              Cookies
+            </button>
           </nav>
           <a
             href="#top"

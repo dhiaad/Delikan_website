@@ -5,7 +5,6 @@ import '@fontsource-variable/inter-tight/wght.css'
 import '@fontsource-variable/oswald/wght.css'
 import '@fontsource/jetbrains-mono/500.css'
 import '@fontsource-variable/bodoni-moda/opsz-italic.css'
-import './arch.css'
 import './v2/v2.css'
 import App from './v2/App.jsx'
 

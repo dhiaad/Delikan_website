@@ -64,9 +64,7 @@ export default function Nav({ page }) {
           <a className="bar__phone" href={CABINET.phoneHref}>
             {CABINET.phone}
           </a>
-          <BookBtn className="bar__book" variant={dark || open ? 'light' : 'dark'}>
-            Rendez-vous
-          </BookBtn>
+          <BookBtn className="bar__book" variant={dark || open ? 'light' : 'dark'} />
           <button
             type="button"
             className="bar__menu"
@@ -104,7 +102,7 @@ export default function Nav({ page }) {
               {CABINET.street}, {CABINET.city}
             </a>
           </div>
-          <BookBtn variant="light">Réserver sur Doctolib</BookBtn>
+          <BookBtn variant="light" />
         </div>
       )}
     </>

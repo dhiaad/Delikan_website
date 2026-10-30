@@ -47,7 +47,7 @@ export default function Home() {
         <Split
           aside={
             <div className="hero2__aside">
-              <p className="hero2__intro" data-reveal>
+              <p className="hero2__intro">
                 Cabinet dentaire à Saint-Estève. Le {CABINET.doctor} vous reçoit pour vos implants, vos chirurgies et
                 les soins de toute la famille, avec le temps d’expliquer chaque étape.
               </p>
@@ -162,7 +162,7 @@ export default function Home() {
           L’implant remplace la racine, le pilier traverse la gencive, la couronne reforme la dent. Le traitement est
           réalisé au cabinet, du bilan en 3D jusqu’au suivi.
         </p>
-        <Btn variant="light" {...linkProps('implantologie')}>
+        <Btn variant="ghost" {...linkProps('implantologie')}>
           En savoir plus
         </Btn>
       </Grow>
@@ -223,8 +223,8 @@ export default function Home() {
                 <Picture name="accueil" alt="La secrétaire du cabinet au téléphone" sizes="(min-width: 900px) 320px, 90vw" />
               </div>
               <p>Une autre question ? Le secrétariat vous répond.</p>
-              <Btn href={CABINET.phoneHref} variant="dark">
-                Appeler le cabinet
+              <Btn href={CABINET.phoneHref} variant="line">
+                {CABINET.phone}
               </Btn>
             </div>
           }

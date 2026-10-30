@@ -27,6 +27,8 @@ export function Btn({ href, children, variant = 'dark', external = false, arrow 
   )
 }
 
+// L'unique action principale du site, partout la même : « Prendre rendez-vous » (Doctolib), bouton plein.
+// Les autres actions (téléphone, en savoir plus) sont des boutons secondaires, au trait.
 export const BookBtn = ({ children = 'Prendre rendez-vous', ...p }) => (
   <Btn href={CABINET.doctolib} external {...p}>
     {children}

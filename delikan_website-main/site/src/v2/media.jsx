@@ -292,14 +292,15 @@ export function GrowFilm() {
     const start = () => {
       for (let k = 0; k < 6; k++) loadOne()
     }
+    // Les images du film se chargent après la page (pour ne pas la ralentir), quand la scène approche.
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
-          start()
-          io.disconnect()
-        }
+        if (!e.isIntersecting) return
+        io.disconnect()
+        if (document.readyState === 'complete') start()
+        else window.addEventListener('load', start, { once: true })
       },
-      { rootMargin: '200% 0px' },
+      { rootMargin: '150% 0px' },
     )
     io.observe(scene)
 

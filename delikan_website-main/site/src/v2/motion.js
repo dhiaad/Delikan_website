@@ -1,5 +1,6 @@
 import { gsap } from 'gsap'
 import { SplitText } from 'gsap/SplitText'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { MQ } from '../smoothScroll'
 
@@ -14,20 +15,26 @@ export function useReveals(scope, deps = []) {
     () => {
       const mm = gsap.matchMedia()
       mm.add(MQ.motion, () => {
+        // Le découpage des textes (coûteux) se fait juste avant qu'ils arrivent à l'écran, pas tous au chargement.
+        // aria: 'none' : le texte reste lu normalement, sans étiquette ARIA ajoutée.
+        const whenNear = (el, fn) => ScrollTrigger.create({ trigger: el, start: 'top bottom+=300', once: true, onEnter: fn })
         gsap.utils.toArray('[data-lines]').forEach((el) => {
-          SplitText.create(el, {
-            type: 'lines',
-            mask: 'lines',
-            autoSplit: true,
-            onSplit: (self) =>
-              gsap.from(self.lines, {
-                yPercent: 110,
-                duration: 1.25,
-                stagger: 0.08,
-                ease: 'expo.out',
-                scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-              }),
-          })
+          whenNear(el, () =>
+            SplitText.create(el, {
+              type: 'lines',
+              mask: 'lines',
+              aria: 'none',
+              autoSplit: true,
+              onSplit: (self) =>
+                gsap.from(self.lines, {
+                  yPercent: 110,
+                  duration: 1.25,
+                  stagger: 0.08,
+                  ease: 'expo.out',
+                  scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+                }),
+            }),
+          )
         })
         gsap.utils.toArray('[data-reveal]').forEach((el) => {
           gsap.from(el, {
@@ -40,17 +47,19 @@ export function useReveals(scope, deps = []) {
           })
         })
         gsap.utils.toArray('[data-words]').forEach((el) => {
-          const split = SplitText.create(el, { type: 'words' })
-          gsap.fromTo(
-            split.words,
-            { opacity: 0.16 },
-            {
-              opacity: 1,
-              stagger: 0.12,
-              ease: 'none',
-              scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 50%', scrub: true },
-            },
-          )
+          whenNear(el, () => {
+            const split = SplitText.create(el, { type: 'words', aria: 'none' })
+            gsap.fromTo(
+              split.words,
+              { opacity: 0.6 }, // assez lisible avant d'être allumé (contraste AA)
+              {
+                opacity: 1,
+                stagger: 0.12,
+                ease: 'none',
+                scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 50%', scrub: true },
+              },
+            )
+          })
         })
         gsap.utils.toArray('[data-parallax]').forEach((el) => {
           gsap.fromTo(

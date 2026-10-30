@@ -11,12 +11,13 @@
   --paper: #f2f0ea;
   --ink: #0f0e0c;
   --ink-2: #1c1a17;
-  --mute: #8a857c;
+  --mute: #6b665e; /* 4,6:1 sur la pierre */
   --mute-2: #b5b0a6;
   --gold: #bf9f6c;
-  --gold-deep: #8a6b3d;
+  --gold-deep: #7a5d33; /* 4,9:1 sur la pierre */
   --line: rgba(15, 14, 12, 0.14);
   --line-d: rgba(232, 230, 223, 0.14);
+  --dim: #7d786f; /* grands titres atténués sur fond clair, 3,3:1 */
 
   --sans: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
   --cond: 'Oswald Variable', 'Oswald', 'Arial Narrow', sans-serif;
@@ -616,7 +617,7 @@ main:focus {
   transition: color 0.5s var(--ease);
 }
 .biglist.is-armed .biglist__title {
-  color: var(--mute-2);
+  color: var(--dim);
 }
 .biglist.is-armed .is-on .biglist__title,
 .biglist__item a:hover .biglist__title {
@@ -1019,7 +1020,9 @@ main:focus {
   font-family: var(--cond);
   font-weight: 600;
   font-size: 27.5vw;
-  line-height: 0.74;
+  /* Hauteur de ligne au moins égale aux capitales d'Oswald : le bas des lettres n'est plus rogné. */
+  line-height: 0.9;
+  padding-bottom: 0.02em;
   text-align: center;
   text-transform: uppercase;
   color: transparent;
@@ -1146,11 +1149,8 @@ main:focus {
   gap: 20px;
 }
 .engage__arch {
-  margin-left: -10%;
-  width: 120%;
-}
-.engage__arch .arch {
-  height: 280px;
+  margin-left: -12%;
+  width: 124%;
 }
 .rows {
   margin: clamp(36px, 4vw, 64px) 0 0;
@@ -1259,7 +1259,7 @@ main:focus {
   font-size: clamp(1.9rem, 4vw, 4.2rem);
   line-height: 1.02;
   letter-spacing: -0.05em;
-  color: var(--mute-2);
+  color: var(--dim);
   transition: color 0.4s;
 }
 .soins2__list button:hover .soins2__title,
@@ -2340,4 +2340,231 @@ picture {
   .grow.is-done .grow__shade {
     background: linear-gradient(to top, var(--ink) 0%, rgba(15, 14, 12, 0.6) 14%, rgba(15, 14, 12, 0) 34%);
   }
+}
+
+/* Interactions : très légères. Les boutons s'éclaircissent à peine et leur flèche glisse ; dans les listes qui se
+   déplient (questions, soins), seul le « + » réagit, le texte ne bouge pas. ------------------------------------ */
+.btn2,
+.bar__menu {
+  transition:
+    transform 0.4s var(--ease),
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.btn2:hover {
+  transform: translateY(-1px);
+}
+.btn2:active {
+  transform: translateY(0);
+}
+.bar__menu:hover {
+  color: var(--stone);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.bar--dark .bar__menu:hover {
+  color: var(--ink);
+  background: var(--stone);
+  border-color: var(--stone);
+}
+.faq2__item i,
+.soins2__list i {
+  transition:
+    transform 0.4s var(--ease),
+    color 0.3s;
+}
+.faq2__item button:hover i,
+.soins2__list button:hover i {
+  color: var(--gold-deep);
+  transform: scale(1.18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn2,
+  .btn2:hover {
+    transform: none;
+  }
+}
+
+/* Dentition 3D (page Le cabinet). */
+.denture {
+  position: relative;
+  aspect-ratio: 1 / 1.3;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.denture:active {
+  cursor: grabbing;
+}
+.denture canvas {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.denture__shadow {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 4%;
+  height: 6%;
+  border-radius: 50%;
+  border: 1px dashed rgba(191, 159, 108, 0.42);
+  animation: denture-shadow 6s ease-in-out infinite;
+}
+@keyframes denture-shadow {
+  0%,
+  100% {
+    transform: scaleX(0.86);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .denture__shadow {
+    animation: none;
+  }
+}
+
+/* Le cabinet · engagements : la dentition 3D prend plus de place à gauche. */
+@media (min-width: 900px) {
+  .engage .split {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  }
+  .engage__arch {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+.denture {
+  aspect-ratio: 1 / 1.05;
+}
+
+/* Bannière cookies : discrète, en bas à gauche ; refuser et accepter ont le même poids. */
+.cookies {
+  position: fixed;
+  left: var(--g);
+  bottom: var(--g);
+  z-index: 90;
+  display: grid;
+  gap: 12px;
+  width: min(420px, calc(100% - var(--g) * 2));
+  padding: 18px 18px 16px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--stone);
+  border: 1px solid rgba(232, 230, 223, 0.14);
+  box-shadow: 0 24px 60px -24px rgba(15, 14, 12, 0.7);
+  animation: pop-in 0.5s var(--ease);
+}
+.cookies__title {
+  margin: 0;
+  font-weight: 650;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+.cookies__text {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--mute-2);
+}
+.cookies__text a {
+  color: var(--stone);
+}
+.cookies__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cookies__list label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 4px;
+  background: rgba(232, 230, 223, 0.06);
+  cursor: pointer;
+}
+.cookies__list input {
+  margin-top: 3px;
+  accent-color: var(--gold);
+}
+.cookies__list strong {
+  display: block;
+  font-size: 0.9rem;
+}
+.cookies__list small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--mute-2);
+}
+.cookies__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cookies__btn {
+  flex: 1 1 0;
+  height: 40px;
+  border: 1px solid rgba(232, 230, 223, 0.3);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--stone);
+  font: 600 0.88rem var(--sans);
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.cookies__btn:hover {
+  background: var(--stone);
+  color: var(--ink);
+}
+.cookies__link {
+  flex-basis: 100%;
+  padding: 4px 0 0;
+  border: 0;
+  background: none;
+  color: var(--mute-2);
+  font: 500 0.72rem var(--mono);
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-align: left;
+  cursor: pointer;
+}
+.foot__cookies {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.foot__cookies:hover {
+  color: var(--stone);
+}
+.loading {
+  min-height: 100vh;
+}
+/* Emplacement réservé à la dentition 3D avant son chargement (pas de saut de mise en page). */
+.engage__arch > div {
+  min-height: 1px;
+}
+.foot__legal {
+  align-items: baseline;
+}
+.foot__cookies {
+  line-height: inherit;
 }
