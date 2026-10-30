@@ -89,7 +89,14 @@ export default function App() {
   }, [page, route.section])
 
   useEffect(() => {
-    const refresh = () => ScrollTrigger.refresh()
+    // Recalcul des animations au défilement, sans jamais ramener l'ancienne position (voir scrollToTopNow).
+    const refresh = () => {
+      ScrollTrigger.clearScrollMemory()
+      ScrollTrigger.refresh()
+    }
+    refresh()
+    if (!route.section) scrollToTopNow()
+    // Recalculs plus tard (polices, images) : on garde la position où le visiteur se trouve.
     document.fonts?.ready.then(refresh)
     window.addEventListener('load', refresh)
     if (route.section) {

@@ -47,12 +47,16 @@ export function scrollToId(id) {
 
 // Place la page à une position précise, sans animation (sert à recaler le défilement sans saut visible).
 export function scrollToNow(y) {
+  ScrollTrigger.clearScrollMemory()
   if (lenis) lenis.scrollTo(y, { immediate: true, force: true })
   window.scrollTo(0, y)
 }
 
-// Remonte en haut sans animation (changement de page).
+// Remonte en haut sans animation (changement de page). ScrollTrigger mémorise la position de défilement pour la
+// restaurer lors de ses recalculs : on vide cette mémoire, sinon la nouvelle page s'ouvrirait à la position de
+// l'ancienne (tout en bas après un clic dans le pied de page).
 export function scrollToTopNow() {
+  ScrollTrigger.clearScrollMemory()
   if (lenis) lenis.scrollTo(0, { immediate: true, force: true })
   window.scrollTo(0, 0)
 }
