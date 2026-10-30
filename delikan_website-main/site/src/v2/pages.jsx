@@ -350,8 +350,8 @@ export function Docteur({ page }) {
             ))}
           </div>
           <p className="fine">
-            Le Dr Delikan est omnipraticien : son orientation déclarée à l’Ordre est l’omnipratique (l’ensemble des
-            disciplines). L’implantologie et la chirurgie occupent une large part de sa pratique ; ce ne sont pas des
+            Le Dr Delikan est omnipraticien : ses orientations déclarées à l’Ordre sont l’omnipratique (l’ensemble des
+            disciplines) et l’odontologie chirurgicale. L’implantologie et la chirurgie occupent une large part de sa pratique ; ce ne sont pas des
             spécialités au sens du Code de la santé publique.
           </p>
         </Split>

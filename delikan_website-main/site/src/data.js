@@ -265,7 +265,7 @@ export const PHOTOS = {
 export const DOCTOR = {
   chiffres: [
     // Chaque chiffre doit pouvoir être justifié (diplômes) en cas de demande de l'Ordre.
-    { n: 'Bac +12', t: 'années d’études supérieures' },
+    { n: '12', t: 'années d’études supérieures' },
     { n: '8', t: 'formations universitaires en France, de 2002 à 2023' },
     { n: '4', t: 'diplômes universitaires en implantologie et parodontologie' },
     { n: '5', t: 'universités : Toulouse, Bordeaux, Créteil, Nantes et Lyon' },
@@ -273,7 +273,7 @@ export const DOCTOR = {
   intro:
     'Diplômé de la faculté dentaire de Damas en 1995, le Dr Ibrahim Delikan a complété son parcours par huit formations universitaires en France, de Toulouse à Lyon. L’implantologie et la chirurgie dentaire sont au cœur de sa pratique.',
   approche:
-    'Au cabinet de Saint-Estève, où vit désormais sa famille, il réalise lui-même chaque étape, de la chirurgie à la pose de la dent définitive, et soigne aussi toute la famille au quotidien. Sa règle : expliquer avant d’agir, proposer plusieurs options quand elles existent, et ne jamais presser une décision.',
+    'Au cabinet de Saint-Estève, il réalise lui-même chaque étape, de la chirurgie à la pose de la dent définitive, et soigne aussi toute la famille au quotidien. Sa règle : expliquer avant d’agir, proposer plusieurs options quand elles existent, et ne jamais presser une décision.',
   // Propos du Dr Delikan, reformulés avec lui (à faire valider avant la mise en ligne).
   citations: [
     'Je suis implantologue, mais mon premier objectif reste de conserver vos dents naturelles le plus longtemps possible.',
@@ -282,7 +282,7 @@ export const DOCTOR = {
   domaines: [
     { title: 'Implantologie', text: 'Le cœur de sa pratique : quatre formations universitaires, de la dent unitaire à l’arcade complète.' },
     { title: 'Odontologie chirurgicale', text: 'Extractions complexes, dents de sagesse, greffes osseuses et comblements de sinus.' },
-    { title: 'Parodontologie', text: 'C.E.S. de l’université de Nantes : gencives, déchaussement, maintenance.' },
+    { title: 'Parodontologie', text: 'C.E.S. de l’université de Nantes : gencives, déchaussement, traitement de la parodontite, maintenance.' },
     { title: 'Soins de toute la famille', text: 'Prévention, soins courants, odontologie pédiatrique, prothèses et blanchiment.' },
   ],
 }
@@ -432,6 +432,10 @@ export const FOCUS = {
   etapes: [
     { title: 'Consultation et bilan', text: 'Examen, puis radio 3D au cabinet pour mesurer précisément l’os disponible.' },
     { title: 'Plan de traitement et devis', text: 'Les options vous sont expliquées, avec un devis détaillé avant toute décision.' },
+    {
+      title: 'Guide chirurgical',
+      text: 'Conçu sur mesure d’après la radio 3D, il garantit la longueur et le diamètre choisis pour l’implant, ainsi que son orientation et son axe de pose.',
+    },
     { title: 'Pose de l’implant', text: 'Sous anesthésie locale, au cabinet. Une dent provisoire peut être prévue.' },
     { title: 'Cicatrisation', text: 'L’implant se lie à l’os pendant quelques mois, selon les situations.' },
     { title: 'Dent définitive', text: 'La couronne ou le bridge est fixé sur l’implant.' },

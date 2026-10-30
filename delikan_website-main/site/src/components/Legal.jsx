@@ -62,8 +62,8 @@ export function Mentions() {
             Conventionnement : {LEGAL.convention} Organisme : Assurance Maladie.
           </p>
           <p className="muted">
-            Le Dr Delikan est omnipraticien : son orientation déclarée à l’Ordre est l’omnipratique (réalisation de
-            l’ensemble des orientations). L’implantologie et la chirurgie occupent une large part de sa pratique : ce ne
+            Le Dr Delikan est omnipraticien : ses orientations déclarées à l’Ordre sont l’omnipratique (réalisation
+            de l’ensemble des orientations) et l’odontologie chirurgicale. L’implantologie et la chirurgie occupent une large part de sa pratique : ce ne
             sont pas des spécialités au sens du Code de la santé publique. Les diplômes universitaires (D.U.) et le
             certificat d’études supérieures (C.E.S.) mentionnés sur ce site ne sont pas des spécialités.
           </p>
@@ -111,7 +111,7 @@ const SPECIALITES = ['Chirurgie orale', 'Médecine bucco-dentaire', 'Orthopédie
 const ORIENTATIONS = [
   ['Omnipratique (réalisation de l’ensemble des orientations)', true],
   ['Endodontie'],
-  ['Odontologie chirurgicale'],
+  ['Odontologie chirurgicale', true],
   ['Odontologie conservatrice'],
   ['Odontologie pédiatrique'],
   ['Orthodontie'],

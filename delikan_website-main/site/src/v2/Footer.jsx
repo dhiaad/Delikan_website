@@ -165,10 +165,10 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Mention ordinale : orientation déclarée à l'Ordre (omnipratique), qui n'est pas une spécialité. */}
+        {/* Mention ordinale : orientations déclarées à l'Ordre (omnipratique, odontologie chirurgicale), qui n'est pas une spécialité. */}
         <div className="foot__ordre">
           <p>
-            {CABINET.doctor}, chirurgien-dentiste omnipraticien (orientation déclarée : omnipratique), inscrit à l’Ordre
+            {CABINET.doctor}, chirurgien-dentiste omnipraticien (orientations déclarées : omnipratique, odontologie chirurgicale), inscrit à l’Ordre
             national des chirurgiens-dentistes · RPPS {CABINET.rpps}. Non spécialiste qualifié.{' '}
             <a {...linkProps('mentions-legales', 'ordre')}>Voir l’encart ordinal</a>
           </p>
