@@ -17,8 +17,8 @@ const JOURNEY = [
   {
     title: 'Un premier bilan complet',
     text: 'Examen, écoute de vos attentes et, si besoin, radio 3D au cabinet : on mesure précisément la situation avant de proposer quoi que ce soit.',
-    img: 'hero',
-    alt: 'Le Dr Delikan explique une radiographie panoramique à un patient',
+    img: 'controle',
+    alt: 'Examen de contrôle au miroir dentaire',
   },
   {
     title: 'Un plan clair, un devis écrit',
@@ -154,10 +154,8 @@ export default function Home() {
         </Split>
       </section>
 
-      {/* 4. De la racine à la dent : le film s'ouvre jusqu'à remplir l'écran. */}
+      {/* 4. Le film de l'implant s'ouvre jusqu'à remplir l'écran. */}
       <Grow
-        left="De la racine"
-        right="à la dent"
         media={<GrowFilm />}
       >
         <p>
@@ -188,7 +186,7 @@ export default function Home() {
       </section>
 
       {/* 7. Le praticien : portrait collant à gauche, chiffres à droite. */}
-      <section className="praticien">
+      <section className="praticien praticien--home">
         <Split
           aside={
             <div className="praticien__photo">

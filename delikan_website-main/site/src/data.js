@@ -191,10 +191,17 @@ export const PHOTOS = {
     tips: ['Ranger papiers et câbles', 'Autorisation écrite de la personne photographiée'],
   },
   attente: {
+    ready: true,
     title: 'La salle d’attente',
     format: 'Vertical 4:5',
     brief: 'La salle d’attente vide et lumineuse, prise depuis un angle de la pièce pour montrer l’espace.',
     tips: ['Coussins et magazines bien rangés', 'Lumière du jour'],
+  },
+  controle: {
+    ready: true,
+    title: 'Le contrôle',
+    format: 'Carré 1:1',
+    brief: 'Examen de contrôle au miroir, en gros plan sur le sourire.',
   },
   'soins-2': {
     ready: true,

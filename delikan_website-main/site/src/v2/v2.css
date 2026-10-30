@@ -551,28 +551,6 @@ main:focus {
   background: linear-gradient(to top, rgba(15, 14, 12, 0.85), rgba(15, 14, 12, 0) 55%);
   pointer-events: none;
 }
-.grow__title {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  font-family: var(--cond);
-  font-weight: 600;
-  font-size: clamp(2.6rem, 8.4vw, 9.4rem);
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.grow__gap {
-  width: 19vw;
-  flex-shrink: 0;
-}
-.grow__word {
-  display: block;
-}
 .grow__text {
   position: absolute;
   left: var(--g);
@@ -1811,13 +1789,6 @@ main:focus {
     padding-left: 14px !important;
     border-left: 1px solid var(--line);
   }
-  .grow__gap {
-    width: 0;
-  }
-  .grow__title {
-    flex-direction: column;
-    gap: 34svh;
-  }
   .journey__step {
     grid-template-columns: 1fr;
     row-gap: 14px;
@@ -2090,31 +2061,46 @@ picture {
   }
 }
 
-/* Film de l'accueil : le film puis la rotation continue, superposés au même endroit. */
+/* Film de l'accueil : la suite d'images sur canevas, puis la rotation continue par-dessus quand elle joue. */
 .growfilm,
+.growfilm canvas,
 .growfilm video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
+.growfilm {
+  background: #0a0807;
+}
 .growfilm video {
   object-fit: cover;
+  opacity: 0;
 }
-.growfilm__spin {
-  visibility: hidden;
+/* L'espace apparaît sous la rotation : le noir de la vidéo s'efface (fusion « écran »), seules restent l'implant
+   et sa lumière, posés sur le champ d'étoiles. */
+.growfilm__space {
+  opacity: 0;
+  transition: opacity 2.4s ease;
 }
-.growfilm.is-spin .growfilm__spin {
-  visibility: visible;
+.growfilm video {
+  mix-blend-mode: screen;
 }
-.growfilm.is-spin .growfilm__film {
-  visibility: hidden;
+.growfilm.is-rolling video {
+  opacity: 1;
+}
+.growfilm.is-rolling .growfilm__space {
+  opacity: 1;
+}
+/* La rotation reprend exactement la dernière image du film : on peut masquer le film d'un coup, sans fondu. */
+.growfilm.is-rolling .growfilm__film {
+  opacity: 0;
 }
 
 /* Fil doré du parcours (accueil). */
 .journey--thread {
   position: relative;
-  padding-bottom: 150px;
+  padding-bottom: 200px;
 }
 .journey--thread .journey__n {
   padding-left: 28px;
@@ -2158,4 +2144,200 @@ picture {
   fill: #f0dcb4;
   filter: drop-shadow(0 0 5px rgba(240, 220, 180, 0.9));
   opacity: 0;
+}
+
+/* Citations : barre de temps à la place des flèches. */
+.quotes__bar {
+  position: relative;
+  flex: 0 0 120px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--line);
+}
+.quotes__bar span {
+  position: absolute;
+  inset: 0;
+  background: var(--gold-deep);
+  transform-origin: left;
+  animation: quote-time 7s linear both;
+}
+@keyframes quote-time {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quotes__bar {
+    display: none;
+  }
+}
+
+/* Téléphone : finitions ------------------------------------------------------------------------------ */
+@media (max-width: 899px) {
+  :root {
+    --sec: clamp(72px, 18vw, 110px);
+  }
+  /* Film : l'image occupe tout l'écran, le texte vient dessous au lieu de recouvrir l'implant. */
+  .grow {
+    height: auto;
+  }
+  .grow__media {
+    position: relative;
+    height: 100svh;
+  }
+  .grow__shade {
+    bottom: auto;
+    height: 100svh;
+  }
+  .grow__shade {
+    background: linear-gradient(to top, rgba(15, 14, 12, 0.9), rgba(15, 14, 12, 0) 30%);
+  }
+  .grow__text {
+    position: static;
+    max-width: none;
+    padding: 28px var(--g) 64px;
+  }
+  /* Parcours : pas de fil sur téléphone, un point blanc par étape qui passe à l'or quand on l'atteint. */
+  .journey--thread {
+    padding-bottom: 0;
+  }
+  .journey--thread .thread {
+    display: none;
+  }
+  .journey--thread .journey__n {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 0;
+  }
+  .journey--thread .journey__n::before {
+    content: '';
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--stone);
+    box-shadow: 0 0 0 4px rgba(232, 230, 223, 0.08);
+    transition:
+      background-color 0.7s var(--ease),
+      box-shadow 0.7s var(--ease);
+  }
+  .journey--thread .is-lit .journey__n {
+    color: var(--gold);
+  }
+  .journey--thread .is-lit .journey__n::before {
+    background: var(--gold);
+    box-shadow:
+      0 0 0 4px rgba(191, 159, 108, 0.18),
+      0 0 14px 2px rgba(191, 159, 108, 0.45);
+  }
+  .parcours {
+    padding-bottom: clamp(56px, 14vw, 80px);
+  }
+  .journey__step {
+    row-gap: 12px;
+  }
+  .journey__body h3 {
+    margin-bottom: 8px;
+  }
+  .journey__img {
+    margin-top: 8px;
+  }
+  .parcours__title {
+    font-size: clamp(3.6rem, 19vw, 6rem);
+  }
+  /* Accueil : carte et intro plus aérées, grille d'infos lisible. */
+  .hero2__title {
+    font-size: clamp(2.6rem, 12.5vw, 3.8rem);
+  }
+  .hero2__intro {
+    font-size: 1.1rem;
+  }
+  .infos2__grid strong {
+    font-size: 1.15rem;
+  }
+  .statement__text {
+    font-size: clamp(1.6rem, 7.4vw, 2.2rem);
+  }
+  .biglist__title {
+    font-size: clamp(2rem, 10vw, 2.8rem);
+  }
+  .praticien__photo {
+    max-width: none;
+    aspect-ratio: 4 / 4.4;
+  }
+  .praticien__photo img {
+    object-position: 50% 20%;
+  }
+  .praticien__intro {
+    font-size: 1.45rem;
+  }
+  .quotes blockquote {
+    font-size: 1.35rem;
+  }
+  .figures dt {
+    font-size: 2.4rem;
+  }
+  .faqs__thumb {
+    width: 100%;
+  }
+  .more__label,
+  .more__go,
+  .more__n {
+    font-size: 1.4rem;
+  }
+  .foot__nav a {
+    font-size: 2.1rem;
+  }
+}
+
+/* Téléphone · le praticien sur l'accueil : on le présente avant de le montrer. L'étiquette et son nom passent
+   au-dessus du portrait, qui ne suit plus directement la photo de la salle de soins. */
+@media (max-width: 899px) {
+  .praticien--home .split__main {
+    display: contents;
+  }
+  .praticien--home .split__main > .tag {
+    order: 1;
+  }
+  .praticien--home .split__main > .display {
+    order: 2;
+    margin: 0;
+  }
+  .praticien--home .split__aside {
+    order: 3;
+    margin-top: 6px;
+  }
+  .praticien--home .split__main > :not(.tag):not(.display) {
+    order: 4;
+  }
+}
+
+/* Une fois le film terminé, le haut du ciel étoilé se fond dans la partie sombre qui précède : plus de ligne
+   de séparation quand on remonte. */
+.grow__fade {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 32vh;
+  background: linear-gradient(to bottom, var(--ink) 0%, rgba(15, 14, 12, 0.85) 30%, rgba(15, 14, 12, 0) 100%);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+.grow.is-done .grow__fade {
+  opacity: 1;
+}
+/* Sans animation (mouvement réduit), la scène est directement dans son état final. */
+@media (prefers-reduced-motion: reduce) {
+  .grow__fade {
+    opacity: 1;
+  }
+}
+@media (max-width: 899px) {
+  .grow__fade {
+    height: 26svh;
+  }
+  /* Bas de l'image : même fondu vers le bloc de texte en dessous. */
+  .grow.is-done .grow__shade {
+    background: linear-gradient(to top, var(--ink) 0%, rgba(15, 14, 12, 0.6) 14%, rgba(15, 14, 12, 0) 34%);
+  }
 }

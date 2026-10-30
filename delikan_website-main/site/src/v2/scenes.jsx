@@ -8,12 +8,12 @@ import { DOCTOR } from '../data'
 import Picture from '../components/Picture'
 import { Tag } from './ui'
 
-// Scène « grand titre et média qui s'ouvre », pilotée par le défilement :
-//   1. deux mots encadrent une petite fenêtre, qui s'agrandit jusqu'à remplir l'écran ;
+// Scène « média qui s'ouvre », pilotée par le défilement :
+//   1. une petite fenêtre au centre s'agrandit jusqu'à remplir l'écran ;
 //   2. la scène reste épinglée et le défilement fait avancer le film image par image (« grow:progress ») ;
 //   3. à la dernière image (« grow:done »), la scène est libérée : elle redevient un bloc ordinaire, sans épinglage,
 //      sur lequel on remonte comme sur une photo (la position de lecture est conservée, sans saut).
-export function Grow({ left, right, media, children }) {
+export function Grow({ media, children }) {
   const root = useRef(null)
   useGSAP(
     () => {
@@ -23,8 +23,6 @@ export function Grow({ left, right, media, children }) {
         const open = gsap
           .timeline({ paused: true, defaults: { ease: 'none' } })
           .fromTo('.grow__media', { clipPath: 'inset(37% 41% 37% 41% round 6px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1 })
-          .fromTo('.grow__word--l', { xPercent: 0 }, { xPercent: -120, opacity: 0, duration: 0.8 }, 0)
-          .fromTo('.grow__word--r', { xPercent: 0 }, { xPercent: 120, opacity: 0, duration: 0.8 }, 0)
         const end = gsap
           .timeline({ paused: true })
           .fromTo('.grow__shade', { opacity: 0 }, { opacity: 1, duration: 1, ease: 'none' })
@@ -48,6 +46,7 @@ export function Grow({ left, right, media, children }) {
               open.progress(1)
               end.progress(1)
               send('grow:done')
+              el.classList.add('is-done')
               // Libération : on retire l'épinglage et on recale le défilement pour que rien ne bouge à l'écran.
               requestAnimationFrame(() => {
                 const len = st.end - st.start
@@ -69,11 +68,7 @@ export function Grow({ left, right, media, children }) {
     <section className="grow" data-tone="dark" ref={root}>
       <div className="grow__media">{media}</div>
       <div className="grow__shade" aria-hidden />
-      <h2 className="grow__title">
-        <span className="grow__word grow__word--l">{left}</span>
-        <span className="grow__gap" aria-hidden />
-        <span className="grow__word grow__word--r">{right}</span>
-      </h2>
+      <div className="grow__fade" aria-hidden />
       <div className="grow__text">{children}</div>
     </section>
   )
@@ -117,6 +112,8 @@ export function BigList({ items, tone = 'light' }) {
 
 // Fil doré du parcours : il se dessine au fil du défilement, s'allume à chaque étape, et se termine en un petit
 // sourire. Discret (trait fin, or du sceau), il suit la progression de la lecture.
+const TAIL = 170 // longueur du fil après la dernière étape, jusqu'au sourire
+
 function Thread() {
   const svg = useRef(null)
   const [geo, setGeo] = useState(null)
@@ -171,10 +168,13 @@ function Thread() {
       const mm = gsap.matchMedia()
       mm.add(MQ.motion, () => {
         paint(0)
+        // La pointe du fil suit la ligne de lecture (70 % de la hauteur d'écran) : le sourire se dessine quand il
+        // arrive dans le bas de l'écran, bien visible, et non quand il est déjà remonté en haut.
+        const tail = geo.ys[geo.ys.length - 1] + TAIL + 26
         ScrollTrigger.create({
           trigger: svg.current.parentElement,
-          start: 'top 62%',
-          end: 'bottom 72%',
+          start: `top+=${geo.ys[0]} 70%`,
+          end: `top+=${tail} 70%`,
           onUpdate: (self) => paint(self.progress),
         })
       })
@@ -187,7 +187,7 @@ function Thread() {
   const x = 5
   const y0 = geo.ys[0]
   const yl = geo.ys[geo.ys.length - 1]
-  const ye = Math.min(geo.h - 44, yl + 120)
+  const ye = Math.min(geo.h - 44, yl + TAIL)
   // Trait vertical d'une étape à l'autre, puis le sourire : la ligne glisse dans un arc qui remonte.
   const d = `M ${x} ${y0} L ${x} ${ye - 10} Q ${x} ${ye + 26} ${x + 34} ${ye + 26} Q ${x + 66} ${ye + 26} ${x + 70} ${ye - 6}`
   return (
@@ -204,10 +204,29 @@ function Thread() {
   )
 }
 
-// Parcours en étapes : numéro mono, titre, texte, et une image qui se dévoile. Option : le fil doré.
+// Points du parcours sur téléphone : chacun passe du blanc à l'or quand son étape arrive à l'écran.
+function useLitSteps(root, on) {
+  useGSAP(
+    () => {
+      if (!on) return
+      const mm = gsap.matchMedia()
+      mm.add('(max-width: 899px)', () => {
+        gsap.utils.toArray('.journey__step', root.current).forEach((el) => {
+          ScrollTrigger.create({ trigger: el, start: 'top 68%', end: 'max', toggleClass: 'is-lit' })
+        })
+      })
+    },
+    { scope: root },
+  )
+}
+
+// Parcours en étapes : numéro mono, titre, texte, et une image qui se dévoile. Option : le fil doré (ordinateur)
+// et les points qui s'allument (téléphone).
 export function Journey({ steps, thread = false }) {
+  const root = useRef(null)
+  useLitSteps(root, thread)
   return (
-    <div className={thread ? 'journey--thread' : undefined}>
+    <div className={thread ? 'journey--thread' : undefined} ref={root}>
       {thread && <Thread />}
       <ol className="journey">
         {steps.map((s, i) => (
@@ -287,27 +306,22 @@ export function More({ page, section, n, children }) {
   )
 }
 
-// Les mots du Dr Delikan : les citations alternent toutes les 7 secondes (pause au survol ou au clavier,
-// et aucune alternance automatique si les animations sont réduites).
+// Les mots du Dr Delikan : les citations tournent en permanence, toutes les 7 secondes, réglées sur l'horloge et non
+// sur la page. Changer de page ou défiler ne fait ni recommencer ni s'arrêter la rotation : on retombe toujours sur
+// la citation du moment, au bon point de la barre de temps.
+const PERIOD = 7000
 export function Quotes() {
-  const [i, setI] = useState(0)
-  const [hold, setHold] = useState(false)
+  const [now, setNow] = useState(() => Date.now())
   const n = DOCTOR.citations.length
   useEffect(() => {
-    if (hold || n < 2 || window.matchMedia(MQ.reduce).matches) return
-    const t = setTimeout(() => setI((k) => (k + 1) % n), 7000)
+    const t = setTimeout(() => setNow(Date.now()), PERIOD - (Date.now() % PERIOD) + 20)
     return () => clearTimeout(t)
-  }, [i, hold, n])
+  }, [now])
+  const slot = Math.floor(now / PERIOD)
+  const i = slot % n
   return (
-    <figure
-      className="quotes"
-      data-reveal
-      onMouseEnter={() => setHold(true)}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
-      onBlur={() => setHold(false)}
-    >
-      <div className="quotes__stage" aria-live="polite">
+    <figure className="quotes" data-reveal>
+      <div className="quotes__stage">
         {DOCTOR.citations.map((q, k) => (
           <blockquote key={q} className={k === i ? 'is-on' : ''} aria-hidden={k !== i}>
             « {q} »
@@ -316,16 +330,9 @@ export function Quotes() {
       </div>
       <figcaption>
         <Tag>Dr Ibrahim Delikan</Tag>
-        <span className="quotes__nav">
-          <button type="button" onClick={() => setI((i - 1 + n) % n)} aria-label="Citation précédente">
-            ←
-          </button>
-          <span>
-            {String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
-          </span>
-          <button type="button" onClick={() => setI((i + 1) % n)} aria-label="Citation suivante">
-            →
-          </button>
+        {/* Fine barre dorée qui se remplit jusqu'à la citation suivante. */}
+        <span className="quotes__bar" aria-hidden>
+          <span key={slot} style={{ animationDelay: `-${now % PERIOD}ms` }} />
         </span>
       </figcaption>
     </figure>
