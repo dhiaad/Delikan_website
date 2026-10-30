@@ -17,9 +17,49 @@ function useClock() {
   return now
 }
 
+// Météo de Saint-Estève (Open-Meteo : service ouvert, sans clé ni cookie), rafraîchie toutes les 30 minutes.
+const WEATHER_URL =
+  'https://api.open-meteo.com/v1/forecast?latitude=42.713&longitude=2.843&current=temperature_2m,weather_code,is_day&timezone=Europe%2FParis'
+
+function sky(code, day) {
+  if (code === 0) return day ? 'ensoleillé' : 'ciel clair'
+  if (code <= 2) return 'éclaircies'
+  if (code === 3) return 'couvert'
+  if (code <= 48) return 'brouillard'
+  if (code <= 57) return 'bruine'
+  if (code <= 67) return 'pluie'
+  if (code <= 77) return 'neige'
+  if (code <= 82) return 'averses'
+  if (code <= 86) return 'averses de neige'
+  return 'orage'
+}
+
+function useWeather() {
+  const [w, setW] = useState(null)
+  useEffect(() => {
+    let alive = true
+    const load = () =>
+      fetch(WEATHER_URL)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          const c = d?.current
+          if (alive && c) setW(`${Math.round(c.temperature_2m)} °C, ${sky(c.weather_code, c.is_day)}`)
+        })
+        .catch(() => {})
+    load()
+    const t = setInterval(load, 30 * 60 * 1000)
+    return () => {
+      alive = false
+      clearInterval(t)
+    }
+  }, [])
+  return w
+}
+
 // Grand appel final sur photo, puis pied de page : navigation en grands caractères, coordonnées, mentions.
 export default function Footer() {
   const now = useClock()
+  const weather = useWeather()
   const fmt = (o) => (now ? now.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', ...o }) : '')
   const today = now ? HOURS[(now.getDay() + 6) % 7] : null
 
@@ -125,21 +165,19 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Mention ordinale : les orientations de pratique ne sont pas des spécialités. */}
+        {/* Mention ordinale : orientation déclarée à l'Ordre (omnipratique), qui n'est pas une spécialité. */}
         <div className="foot__ordre">
           <p>
-            {CABINET.doctor}, chirurgien-dentiste (omnipratique), inscrit à l’Ordre national des chirurgiens-dentistes ·
-            RPPS {CABINET.rpps}. L’implantologie, l’odontologie chirurgicale et la parodontologie sont des orientations de
-            sa pratique, non des spécialités.
+            {CABINET.doctor}, chirurgien-dentiste omnipraticien (orientation déclarée : omnipratique), inscrit à l’Ordre
+            national des chirurgiens-dentistes · RPPS {CABINET.rpps}. Non spécialiste qualifié.{' '}
+            <a {...linkProps('mentions-legales', 'ordre')}>Voir l’encart ordinal</a>
           </p>
-          <span className="todo">
-            À compléter : bannière de l’Ordre, à générer sur ordre-chirurgiens-dentistes.fr/banniere avec le n° RPPS
-          </span>
         </div>
 
         <div className="foot__bottom">
           <span className="foot__clock">
             Saint-Estève {fmt({ hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+            {weather && ` · ${weather}`}
             <br />
             {fmt({ weekday: 'long', day: 'numeric', month: 'long' })}
             {today && ` · ${today.time === 'Fermé' ? 'cabinet fermé' : today.time}`}
@@ -148,7 +186,6 @@ export default function Footer() {
             <a {...linkProps('mentions-legales')}>Mentions légales</a>
             <a {...linkProps('confidentialite')}>Confidentialité (RGPD)</a>
             <a {...linkProps('cgu')}>CGU</a>
-            <a {...linkProps('contact', 'honoraires')}>Honoraires</a>
             <button type="button" className="foot__cookies" onClick={() => window.dispatchEvent(new Event('consent:open'))}>
               Cookies
             </button>

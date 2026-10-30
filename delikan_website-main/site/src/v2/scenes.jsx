@@ -30,6 +30,36 @@ export function Grow({ media, children }) {
         const send = (name, detail) => el.dispatchEvent(new CustomEvent(name, { detail }))
         let done = false
 
+        // Libération : on retire l'épinglage (remonter ensuite passe sur la scène comme sur une photo) et on recale le
+        // défilement pour que rien ne bouge à l'écran. On attend que le défilement soit arrêté (doigt levé, élan
+        // terminé) : recaler pendant l'élan d'un téléphone ou d'un pavé tactile projetait la page plus bas.
+        let idle = 0
+        let touching = false
+        const onTouch = (e) => {
+          touching = e.type === 'touchstart'
+          wait()
+        }
+        const listen = (on) => {
+          const fn = on ? 'addEventListener' : 'removeEventListener'
+          window[fn]('scroll', wait, { passive: true })
+          window[fn]('touchstart', onTouch, { passive: true })
+          window[fn]('touchend', onTouch, { passive: true })
+        }
+        function wait() {
+          clearTimeout(idle)
+          idle = setTimeout(release, 220)
+        }
+        function release() {
+          if (touching) return wait()
+          listen(false)
+          const len = st.end - st.start
+          const y = window.scrollY
+          const target = y >= st.end ? y - len : y > st.start ? st.start : y
+          st.kill()
+          scrollToNow(target)
+          ScrollTrigger.refresh()
+        }
+
         const st = ScrollTrigger.create({
           trigger: el,
           start: 'top top',
@@ -47,18 +77,15 @@ export function Grow({ media, children }) {
               end.progress(1)
               send('grow:done')
               el.classList.add('is-done')
-              // Libération : on retire l'épinglage et on recale le défilement pour que rien ne bouge à l'écran.
-              requestAnimationFrame(() => {
-                const len = st.end - st.start
-                const y = window.scrollY
-                const target = y > st.end ? y - len : st.start
-                st.kill()
-                scrollToNow(target)
-                ScrollTrigger.refresh()
-              })
+              listen(true)
+              wait()
             }
           },
         })
+        return () => {
+          clearTimeout(idle)
+          listen(false)
+        }
       })
     },
     { scope: root },
@@ -340,3 +367,116 @@ export function Quotes() {
 }
 
 export { Tag }
+
+// Visite du cabinet : un parcours horizontal. Sur ordinateur, la section reste à l'écran et le défilement fait
+// glisser les pièces de droite à gauche (tailles et hauteurs variées, photo qui glisse doucement dans son cadre,
+// compteur et barre de progression). Sur téléphone, ou si les animations sont réduites, on fait défiler au doigt.
+export function Visit({ items, intro }) {
+  const root = useRef(null)
+  const [cur, setCur] = useState(0)
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add(`${MQ.motion} and (min-width: 900px)`, () => {
+        const el = root.current
+        const track = el.querySelector('.visit__track')
+        const bar = el.querySelector('.visit__bar i')
+        el.classList.add('is-pinned')
+        const dist = () => Math.max(0, track.scrollWidth - window.innerWidth)
+        const move = gsap.to(track, {
+          x: () => -dist(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top top',
+            end: () => `+=${dist()}`,
+            pin: true,
+            scrub: 0.7,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => gsap.set(bar, { scaleX: self.progress }),
+          },
+        })
+        el.querySelectorAll('.visit__item').forEach((item, i) => {
+          gsap.fromTo(
+            item.querySelector('img'),
+            { xPercent: 6 },
+            {
+              xPercent: -6,
+              ease: 'none',
+              scrollTrigger: { trigger: item, containerAnimation: move, start: 'left right', end: 'right left', scrub: true },
+            },
+          )
+          ScrollTrigger.create({
+            trigger: item,
+            containerAnimation: move,
+            start: 'left 62%',
+            end: 'right 62%',
+            onToggle: (s) => s.isActive && setCur(i),
+          })
+        })
+        return () => el.classList.remove('is-pinned')
+      })
+    },
+    { scope: root },
+  )
+
+  // Défilement au doigt : la pièce la plus visible devient la pièce courante.
+  useEffect(() => {
+    const track = root.current.querySelector('.visit__track')
+    const items = [...track.querySelectorAll('.visit__item')]
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (root.current.classList.contains('is-pinned')) return
+        entries.forEach((e) => e.isIntersecting && setCur(items.indexOf(e.target)))
+      },
+      { root: track, threshold: 0.6 },
+    )
+    items.forEach((it) => io.observe(it))
+    const onScroll = () => {
+      if (root.current.classList.contains('is-pinned')) return
+      const max = track.scrollWidth - track.clientWidth
+      root.current.querySelector('.visit__bar i').style.transform = `scaleX(${max > 0 ? track.scrollLeft / max : 0})`
+    }
+    track.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      io.disconnect()
+      track.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  const n = (i) => String(i + 1).padStart(2, '0')
+  return (
+    <section className="visit" id="visite" ref={root}>
+      {/* L'introduction ouvre la piste sur ordinateur ; sur téléphone elle passe au-dessus (une seule est affichée). */}
+      <div className="visit__intro visit__intro--head">{intro}</div>
+      <div className="visit__track">
+        <div className="visit__intro visit__intro--slide">{intro}</div>
+        {items.map((v, i) => (
+          <figure key={v.img} className={`visit__item visit__item--${i % 3}`}>
+            <span className="visit__n" aria-hidden>
+              {n(i)}
+            </span>
+            <div className="visit__img">
+              <Picture name={v.img} alt={v.alt || v.title} sizes="(min-width: 900px) 40vw, 80vw" />
+            </div>
+            <figcaption>
+              <strong>{v.title}</strong>
+              <span>{v.text}</span>
+            </figcaption>
+          </figure>
+        ))}
+        <div className="visit__end" aria-hidden />
+      </div>
+      <div className="visit__foot" aria-hidden>
+        <span className="visit__count">
+          <b>{n(cur)}</b> / {String(items.length).padStart(2, '0')}
+        </span>
+        <span className="visit__room">{items[cur]?.title}</span>
+        <span className="visit__bar">
+          <i />
+        </span>
+      </div>
+    </section>
+  )
+}

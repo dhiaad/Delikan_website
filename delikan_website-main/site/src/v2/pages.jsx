@@ -7,22 +7,19 @@ import {
   FAQ,
   FOCUS,
   FORMATIONS,
-  HONORAIRES,
   HOURS,
-  LEGAL,
   QUALIFS,
   SOINS,
   VISITE,
 } from '../data'
-import { linkProps } from '../router'
+import { linkProps, navigate } from '../router'
 import { scrollToId } from '../smoothScroll'
 import Picture from '../components/Picture'
 import MapConsent from '../components/MapConsent'
-import Todo from '../components/Todo'
 import { Mentions, Confidentialite, Cgu } from '../components/Legal'
 import { BookBtn, Btn, Split, Tag } from './ui'
-import { Faq, Journey, More, Quotes } from './scenes'
-import { FilmPlayer } from './media'
+import { Faq, Journey, More, Quotes, Visit } from './scenes'
+import { FilmPlayer, Space } from './media'
 
 // La dentition 3D (Three.js) n'est chargée que sur la page du cabinet, et seulement quand sa section approche :
 // le premier écran s'affiche sans attendre ce module plus lourd.
@@ -96,27 +93,20 @@ export function Cabinet({ page }) {
         <Toc items={[['visite', 'Visite du cabinet'], ['engagements', 'Nos engagements'], ['etapes', 'Votre première visite']]} />
       </PageHead>
 
-      <section className="gallery" id="visite">
-        <Split aside={<Tag dot>Visite du cabinet</Tag>} sticky={false}>
-          <h2 className="display display--m" data-lines>
-            Entrez, <em>on vous fait visiter.</em>
-          </h2>
-        </Split>
-        <div className="gallery__grid">
-          {VISITE.map((v, i) => (
-            <figure key={v.img} className={`gallery__item gallery__item--${i % 3}`} data-reveal data-delay={(i % 3) * 0.08}>
-              <div className="gallery__img">
-                <Picture name={v.img} alt={v.alt || v.title} sizes="(min-width: 900px) 32vw, 90vw" />
-              </div>
-              <figcaption>
-                <Tag>{String(i + 1).padStart(2, '0')} / {String(VISITE.length).padStart(2, '0')}</Tag>
-                <strong>{v.title}</strong>
-                <span>{v.text}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+      <Visit
+        items={VISITE}
+        intro={
+          <>
+            <Tag dot>Visite du cabinet</Tag>
+            <h2 className="display display--m">
+              Entrez, <em>on vous fait visiter.</em>
+            </h2>
+            <p className="visit__hint">
+              {VISITE.length} pièces, de l’entrée à la radio 3D <span aria-hidden>→</span>
+            </p>
+          </>
+        }
+      />
 
       <section className="engage" id="engagements" data-tone="dark">
         <Split
@@ -349,8 +339,9 @@ export function Docteur({ page }) {
             ))}
           </div>
           <p className="fine">
-            Le Dr Delikan exerce l’omnipratique. L’implantologie, l’odontologie chirurgicale et la parodontologie sont des
-            orientations de sa pratique, non des spécialités au sens du Code de la santé publique.
+            Le Dr Delikan est omnipraticien : son orientation déclarée à l’Ordre est l’omnipratique (l’ensemble des
+            disciplines). L’implantologie et la chirurgie occupent une large part de sa pratique ; ce ne sont pas des
+            spécialités au sens du Code de la santé publique.
           </p>
         </Split>
       </section>
@@ -360,30 +351,13 @@ export function Docteur({ page }) {
 
 /* ------------------------------------------------------------------------------------------------ */
 
-const Table = ({ title, note, rows }) => (
-  <div className="fees__table" data-reveal>
-    <strong>{title}</strong>
-    <Tag>{note}</Tag>
-    <dl>
-      {rows.map((r) => (
-        <div key={r.acte}>
-          <dt>{r.acte}</dt>
-          <dd>
-            <Todo value={r.prix}>tarif</Todo>
-          </dd>
-        </div>
-      ))}
-    </dl>
-  </div>
-)
-
 export function Contact({ page }) {
   const [today, setToday] = useState(-1)
   useEffect(() => setToday((new Date().getDay() + 6) % 7), [])
   return (
     <>
       <PageHead page={page}>
-        <Toc items={[['infos', 'Nous trouver'], ['honoraires', 'Honoraires'], ['faq', 'Questions fréquentes']]} />
+        <Toc items={[['infos', 'Nous trouver'], ['faq', 'Questions fréquentes']]} />
       </PageHead>
 
       <section className="contact2" id="infos">
@@ -427,50 +401,6 @@ export function Contact({ page }) {
         </Split>
       </section>
 
-      <section className="fees" id="honoraires" data-tone="dark">
-        <Split aside={<Tag dot>Honoraires</Tag>}>
-          <h2 className="display display--m" data-lines>
-            Des tarifs <em>annoncés à l’avance.</em>
-          </h2>
-          <p className="fees__intro" data-reveal>
-            <strong>{LEGAL.convention}</strong> Les soins courants sont facturés au tarif de la convention nationale. Les
-            prothèses, les implants et le blanchiment sont à honoraires libres et font toujours l’objet d’un devis écrit,
-            remis avant le traitement.
-          </p>
-          <div className="fees__grid">
-            <Table title="Soins remboursés par l’Assurance Maladie" note="Tarifs conventionnels, sans dépassement" rows={HONORAIRES.conventionnes} />
-            <Table title="Prothèses, implants et esthétique" note="Honoraires libres, le devis fait foi" rows={HONORAIRES.libres} />
-          </div>
-          <div className="fees__infos">
-            <div data-reveal>
-              <Tag paren>Modes de paiement</Tag>
-              <p>
-                <Todo value={HONORAIRES.paiements?.join(', ')}>modes de paiement acceptés</Todo>
-                {HONORAIRES.paiements && '.'} Aucun mode de paiement particulier ne peut vous être imposé.
-              </p>
-            </div>
-            <div data-reveal data-delay="0.08">
-              <Tag paren>Accès aux soins pour tous</Tag>
-              <p>
-                Le cabinet reçoit toute personne, sans discrimination. Les bénéficiaires de la Complémentaire santé
-                solidaire (CSS) et de l’Aide médicale de l’État (AME) bénéficient de la dispense d’avance de frais et des
-                tarifs prévus par la réglementation.
-              </p>
-            </div>
-            <div data-reveal data-delay="0.16">
-              <Tag paren>Pour en savoir plus</Tag>
-              <p>
-                Tarifs de référence et remboursements sur l’
-                <a href="https://annuairesante.ameli.fr/" target="_blank" rel="noreferrer">
-                  annuaire santé d’ameli.fr ↗
-                </a>
-                . Le cabinet répond à toute question sur le coût d’un traitement.
-              </p>
-            </div>
-          </div>
-        </Split>
-      </section>
-
       <section className="faqs" id="faq">
         <Split aside={<Tag dot>Questions fréquentes</Tag>}>
           <h2 className="display display--m" data-lines>
@@ -498,13 +428,65 @@ export function Legal({ page }) {
 
 /* ------------------------------------------------------------------------------------------------ */
 
-// Page introuvable : on propose les pages du site plutôt qu'une impasse.
-export function NotFound({ page }) {
+// Page introuvable : l'implant dérive dans l'espace, au-dessus de l'horizon d'une planète. Retour automatique à
+// l'accueil au bout de 10 secondes (que l'on peut arrêter), et les pages du site juste en dessous.
+const BACK_IN = 10
+
+export function NotFound() {
+  const [left, setLeft] = useState(BACK_IN)
+  const [stay, setStay] = useState(false)
+  const back = linkProps('accueil')
+
+  useEffect(() => {
+    if (stay) return
+    if (left <= 0) {
+      navigate('accueil')
+      return
+    }
+    const t = setTimeout(() => setLeft((n) => n - 1), 1000)
+    return () => clearTimeout(t)
+  }, [left, stay])
+
   return (
     <>
-      <PageHead page={page}>
-        <Toc404 />
-      </PageHead>
+      <section className="lost" data-tone="dark" id="top">
+        <Space active className="lost__space" />
+        <div className="lost__planet" aria-hidden />
+        <div className="lost__float" aria-hidden>
+          <video className="lost__implant" src="/media/rotation.mp4" muted playsInline autoPlay loop />
+        </div>
+        <div className="lost__text">
+          <p className="lost__oops">Oups !</p>
+          <h1 className="lost__code">
+            404<span className="sr-only"> : page introuvable</span>
+          </h1>
+          <p className="lost__lead">
+            Cette page s’est perdue dans l’espace.{' '}
+            {stay ? (
+              'Vous pouvez revenir à l’accueil quand vous le souhaitez.'
+            ) : (
+              <>
+                Retour à l’accueil dans <span className="lost__count">{left}</span> seconde{left > 1 ? 's' : ''}.
+              </>
+            )}
+          </p>
+          <div className="lost__actions">
+            <Btn variant="ghost" {...back}>
+              Retour à l’accueil
+            </Btn>
+            {!stay && (
+              <button type="button" className="lost__stay" onClick={() => setStay(true)}>
+                Rester sur cette page
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
+      <section className="lost__toc">
+        <Split aside={<Tag dot>Les pages du site</Tag>} sticky={false}>
+          <Toc404 />
+        </Split>
+      </section>
     </>
   )
 }

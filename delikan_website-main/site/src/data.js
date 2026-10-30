@@ -79,14 +79,14 @@ export const PAGES = [
   },
   {
     id: 'contact',
-    seo: 'Horaires, adresse, accès et prise de rendez-vous du cabinet dentaire du Dr Delikan à Saint-Estève, honoraires et réponses aux questions fréquentes.',
+    seo: 'Horaires, adresse, accès et prise de rendez-vous du cabinet dentaire du Dr Delikan à Saint-Estève, et réponses aux questions fréquentes.',
     label: 'Contact',
     bar: 'Contact',
-    desc: 'Horaires, accès, honoraires, questions fréquentes',
+    desc: 'Horaires, accès, questions fréquentes',
     title: 'Contact',
     em: '& accès.',
-    lead: 'Prendre rendez-vous, venir au cabinet, connaître les honoraires, et trouver les réponses aux questions les plus fréquentes.',
-    sections: ['infos', 'honoraires', 'faq'],
+    lead: 'Prendre rendez-vous, venir au cabinet, et trouver les réponses aux questions les plus fréquentes.',
+    sections: ['infos', 'faq'],
   },
   // Pages légales : accessibles depuis le pied de page, absentes de la barre et du menu.
   {
@@ -128,7 +128,7 @@ export const NAV_PAGES = PAGES.filter((p) => !p.hidden)
 
 export const LEGAL = {
   editeur: 'Dr Ibrahim Delikan, chirurgien-dentiste, exerçant à titre libéral',
-  email: null, // adresse e-mail de contact du cabinet
+  email: 'cabinetdelikan@gmail.com',
   siret: null, // numéro SIRET du cabinet
   structure: null, // forme d'exercice si société (SELARL, SCM…), sinon laisser null
   diplome: 'Diplôme de docteur en chirurgie dentaire, faculté dentaire de l’université de Damas (Syrie), 1995',
@@ -172,7 +172,6 @@ export const SECTIONS = [
   { id: 'implants', label: 'Le traitement', desc: 'Avantages et étapes' },
   { id: 'docteur', label: 'Le praticien', desc: 'Parcours et formation' },
   { id: 'infos', label: 'Nous trouver', desc: 'Horaires, plan d’accès, téléphone' },
-  { id: 'honoraires', label: 'Honoraires', desc: 'Tarifs, paiement, accès aux soins' },
   { id: 'faq', label: 'Questions fréquentes', desc: 'Remboursements, urgences, implants' },
   { id: 'mentions', label: 'Mentions légales', desc: '' },
   { id: 'confidentialite', label: 'Confidentialité', desc: '' },
@@ -240,6 +239,7 @@ export const PHOTOS = {
     tips: ['Plans de travail dégagés', 'Pas d’instruments visibles'],
   },
   'soins-1': {
+    ready: true,
     title: 'La seconde salle de soins',
     format: 'Vertical 4:5',
     brief: 'Le second fauteuil, dans le même cadrage que la première salle pour que les deux photos se répondent.',
@@ -502,7 +502,7 @@ export const VISITE = [
   { img: 'accueil', alt: 'La secrétaire du cabinet à l’accueil, au téléphone', title: 'L’accueil', text: 'Notre équipe vous reçoit et répond à toutes vos questions.' },
   { img: 'attente', alt: 'La salle d’attente lumineuse, avec ses fauteuils et sa table basse', title: 'La salle d’attente', text: 'Un espace chaleureux pour patienter en toute sérénité.' },
   { img: 'soins-2', alt: 'La salle de soins : fauteuil dentaire, poste de travail et écran', title: 'La salle de soins', text: 'Un équipement moderne dans un environnement lumineux.' },
-  { img: 'soins-1', alt: 'La seconde salle de soins du cabinet', title: 'Le second fauteuil', text: 'Deux salles de soins pour mieux vous recevoir.' },
+  { img: 'soins-1', alt: 'La seconde salle de soins : fauteuil dentaire gris, bureau de consultation et meubles blancs, sous une fenêtre', title: 'Le second fauteuil', text: 'Deux salles de soins pour mieux vous recevoir.' },
   { img: 'radio', alt: 'L’appareil de radiographie 3D du cabinet, avec une radio panoramique à l’écran', title: 'La radio 3D', text: 'Une imagerie en trois dimensions sur place, pour un diagnostic précis.' },
 ]
 

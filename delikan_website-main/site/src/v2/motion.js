@@ -49,14 +49,18 @@ export function useReveals(scope, deps = []) {
         gsap.utils.toArray('[data-words]').forEach((el) => {
           whenNear(el, () => {
             const split = SplitText.create(el, { type: 'words', aria: 'none' })
+            // Sur fond sombre, les mots passent d'un gris éteint (encore lisible : contraste AA des grands textes) au
+            // blanc ; sur fond clair, ils se densifient.
+            const dark = el.closest('[data-tone="dark"]')
             gsap.fromTo(
               split.words,
-              { opacity: 0.6 }, // assez lisible avant d'être allumé (contraste AA)
+              dark ? { color: '#6b665e' } : { opacity: 0.6 },
               {
-                opacity: 1,
+                ...(dark ? { color: '#e8e6df' } : { opacity: 1 }),
                 stagger: 0.12,
                 ease: 'none',
-                scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 50%', scrub: true },
+                // Tout le texte est allumé avant d'atteindre le bas du tiers supérieur : jamais à moitié gris quand on lit.
+                scrollTrigger: { trigger: el, start: 'top 92%', end: 'bottom 72%', scrub: true },
               },
             )
           })

@@ -421,7 +421,6 @@ main:focus {
 .hero2__parallax img,
 .journey__img img,
 .praticien__photo img,
-.gallery__img img,
 .faqs__thumb img,
 .cta__img {
   width: 100%;
@@ -1087,61 +1086,10 @@ main:focus {
   transform: translateY(4px);
 }
 
-/* Le cabinet · galerie. */
-.gallery {
-  padding: var(--sec) 0;
-}
-.gallery__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 28px);
-  margin-top: clamp(40px, 5vw, 80px);
-  padding-inline: var(--g);
-}
-.gallery__item {
-  margin: 0;
-}
-.gallery__item--1 {
-  margin-top: clamp(40px, 7vw, 120px);
-}
-.gallery__item--2 {
-  margin-top: clamp(20px, 3.5vw, 60px);
-}
-.gallery__img {
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 3px;
-  background: var(--stone-2);
-}
-.gallery__img picture {
-  display: block;
-  height: 100%;
-}
-.gallery__img img {
-  transition: transform 1.2s var(--ease);
-}
-.gallery__item:hover .gallery__img img {
-  transform: scale(1.04);
-}
-.gallery figcaption {
-  display: grid;
-  gap: 4px;
-  margin-top: 14px;
-}
-.gallery figcaption strong {
-  font-weight: 620;
-  font-size: 1.2rem;
-  letter-spacing: -0.03em;
-}
-.gallery figcaption span:last-child {
-  color: #5d5952;
-}
-
 /* Rangées numérotées (engagements, pièces de l'implant). */
 .engage,
 .film-sec,
-.formations,
-.fees {
+.formations {
   padding: var(--sec) 0;
 }
 .engage__aside {
@@ -1575,57 +1523,6 @@ main:focus {
   text-transform: uppercase;
 }
 
-/* Honoraires. */
-.fees__intro {
-  max-width: 46em;
-  margin: 28px 0 0;
-  font-size: 1.1rem;
-  color: var(--mute-2);
-}
-.fees__intro strong {
-  color: var(--stone);
-}
-.fees__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 48px);
-  margin-top: clamp(36px, 4vw, 64px);
-}
-.fees__table {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-}
-.fees__table > strong {
-  font-weight: 620;
-  font-size: 1.3rem;
-  letter-spacing: -0.03em;
-}
-.fees__table dl {
-  margin: 10px 0 0;
-}
-.fees__table dl > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-}
-.fees__table dd {
-  margin: 0;
-}
-.fees__infos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  margin-top: clamp(40px, 5vw, 72px);
-}
-.fees__infos p {
-  margin: 10px 0 0;
-  font-size: 0.95rem;
-  color: var(--mute-2);
-}
-
 /* Information à compléter par le cabinet. */
 .todo {
   display: inline-block;
@@ -1814,20 +1711,13 @@ main:focus {
   }
   .foot__grid,
   .foot__details,
-  .gallery__grid,
   .steps__list,
   .cards,
   .contact2__grid,
-  .fees__grid,
-  .fees__infos,
   .qualifs,
   .soins2__body,
   .film-sec__grid {
     grid-template-columns: 1fr;
-  }
-  .gallery__item--1,
-  .gallery__item--2 {
-    margin-top: 0;
   }
   .soins2__body {
     padding-left: 0;
@@ -2445,16 +2335,35 @@ picture {
   aspect-ratio: 1 / 1.05;
 }
 
-/* Bannière cookies : discrète, en bas à gauche ; refuser et accepter ont le même poids. */
-.cookies {
+/* Fenêtre cookies : le site est voilé (flou, assombri) et bloqué tant qu'aucun choix n'est fait. */
+.cookies-veil {
   position: fixed;
-  left: var(--g);
-  bottom: var(--g);
-  z-index: 90;
+  touch-action: none; /* sur téléphone, la page derrière ne défile pas */
+  overscroll-behavior: contain;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: var(--g);
+  background: rgba(15, 14, 12, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: veil-in 0.5s ease;
+}
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+}
+.cookies {
+  position: relative;
+  touch-action: pan-y;
   display: grid;
   gap: 12px;
-  width: min(420px, calc(100% - var(--g) * 2));
-  padding: 18px 18px 16px;
+  width: min(460px, 100%);
+  max-height: calc(100svh - var(--g) * 2);
+  overflow-y: auto;
+  padding: 44px 22px 20px;
   border-radius: 6px;
   background: var(--ink);
   color: var(--stone);
@@ -2531,17 +2440,39 @@ picture {
   background: var(--stone);
   color: var(--ink);
 }
-.cookies__link {
-  flex-basis: 100%;
-  padding: 4px 0 0;
+.cookies__btn--main {
+  background: var(--stone);
+  color: var(--ink);
+  border-color: var(--stone);
+}
+.cookies__btn--main:hover {
+  background: #fff;
+}
+.cookies .cookies__btn:focus-visible,
+.cookies__skip:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.cookies:focus {
+  outline: none;
+}
+/* Refus discret, en haut à droite de la fenêtre. */
+.cookies__skip {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--mute-2);
-  font: 500 0.72rem var(--mono);
+  font: 500 0.7rem var(--mono);
   text-transform: uppercase;
-  text-decoration: underline;
-  text-align: left;
+  letter-spacing: 0.02em;
   cursor: pointer;
+  transition: color 0.3s;
+}
+.cookies__skip:hover {
+  color: var(--stone);
 }
 .foot__cookies {
   padding: 0;
@@ -2567,4 +2498,415 @@ picture {
 }
 .foot__cookies {
   line-height: inherit;
+}
+
+/* Encart ordinal (mentions légales) : fiche déclarée à l'Ordre, mise en forme sobre. */
+.ordre {
+  display: grid;
+  gap: 14px;
+  max-width: 520px;
+  padding: 22px;
+  border: 1px solid var(--line, rgba(15, 14, 12, 0.14));
+  border-radius: 6px;
+  font-size: 0.92rem;
+  scroll-margin-top: 110px;
+}
+.ordre p {
+  margin: 0;
+}
+.ordre__head {
+  font: 500 0.72rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+.ordre__note {
+  font-size: 0.8rem;
+  color: var(--mute);
+}
+.ordre__group {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid rgba(15, 14, 12, 0.12);
+  border-radius: 4px;
+}
+.ordre__group--off {
+  background: rgba(15, 14, 12, 0.04);
+}
+.ordre ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ordre li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mute);
+}
+.ordre li.is-on {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ordre__box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(15, 14, 12, 0.3);
+  border-radius: 3px;
+  font-size: 0.7rem;
+  line-height: 1;
+}
+.is-on .ordre__box {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--stone);
+}
+.foot__ordre a {
+  color: var(--stone);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Page introuvable : ciel étoilé, horizon d'une planète, l'implant qui dérive comme un astronaute. */
+.lost {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding: 110px var(--g) 18vh;
+  overflow: hidden;
+  background: #030304;
+  color: var(--stone);
+}
+.lost__space {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Planète : un très grand disque dont on ne voit que le haut, bordé d'une fine atmosphère bleutée. */
+.lost__planet {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 16vh);
+  width: max(260vw, 1900px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 50% 0%, #3a5578 0%, #16263a 3%, #0a121c 9%, #040608 22%);
+  box-shadow:
+    0 -1px 6px rgba(190, 220, 255, 0.75),
+    0 -10px 40px rgba(120, 170, 255, 0.28),
+    0 -40px 140px rgba(70, 120, 220, 0.16),
+    inset 0 14px 40px rgba(150, 195, 255, 0.35);
+}
+.lost__float {
+  position: absolute;
+  left: 18%;
+  top: 22%;
+  width: clamp(170px, 30vmin, 340px);
+  aspect-ratio: 1;
+  mix-blend-mode: screen; /* le noir de la vidéo disparaît : seul l'implant flotte sur les étoiles */
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  animation: lost-drift 16s ease-in-out infinite alternate;
+}
+.lost__implant {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.7);
+  filter: contrast(1.12);
+}
+@keyframes lost-drift {
+  0% {
+    transform: translate(0, 0) rotate(-14deg);
+  }
+  50% {
+    transform: translate(3vw, -2.5vh) rotate(4deg);
+  }
+  100% {
+    transform: translate(-1.5vw, 2vh) rotate(16deg);
+  }
+}
+.lost__text {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  margin-left: 52%;
+  max-width: 460px;
+}
+.lost__oops {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing: -0.03em;
+}
+.lost__code {
+  margin: 0;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: clamp(7rem, 19vw, 15rem);
+  line-height: 0.82;
+  letter-spacing: 0.02em;
+}
+.lost__lead {
+  margin: 6px 0 8px;
+  max-width: 24em;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: var(--mute-2);
+}
+.lost__count {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.lost__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.lost__stay {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mute-2);
+  font: 500 0.72rem var(--mono);
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.lost__stay:hover {
+  color: var(--stone);
+}
+.lost__toc {
+  padding: var(--sec) 0;
+}
+@media (max-width: 899px) {
+  .lost {
+    align-items: end;
+    padding-bottom: 22svh;
+  }
+  .lost__float {
+    left: 50%;
+    top: 12svh;
+    margin-left: calc(clamp(170px, 30vmin, 340px) / -2);
+    width: clamp(170px, 30vmin, 340px);
+  }
+  .lost__text {
+    margin-left: 0;
+  }
+  .lost__planet {
+    top: calc(100% - 12svh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lost__float {
+    animation: none;
+  }
+}
+
+/* Le cabinet · visite en parcours horizontal. */
+.visit {
+  position: relative;
+  padding: var(--sec) 0 calc(var(--sec) * 0.6);
+  overflow: hidden;
+}
+.visit__track {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(18px, 4vw, 70px);
+  padding-inline: var(--g);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--g);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.visit__track::-webkit-scrollbar {
+  display: none;
+}
+.visit__intro {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  flex: none;
+  width: min(86vw, 560px);
+  scroll-snap-align: start;
+}
+.visit__intro .display {
+  margin: 0;
+}
+.visit__hint {
+  margin: 0;
+  font: 500 0.74rem var(--mono);
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.visit__item {
+  position: relative;
+  flex: none;
+  width: 78vw;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.visit__n {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-bottom: -0.42em;
+  margin-left: -0.04em;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: clamp(4.6rem, 9vw, 9rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink);
+  pointer-events: none;
+}
+.visit__img {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--stone-2);
+}
+.visit__img picture {
+  display: block;
+  height: 100%;
+}
+/* Photo un peu plus large que son cadre : elle glisse doucement pendant le parcours. */
+.visit__img img {
+  display: block;
+  width: 116%;
+  max-width: none;
+  height: 100%;
+  margin-left: -8%;
+  object-fit: cover;
+}
+.visit figcaption {
+  display: grid;
+  gap: 4px;
+  max-width: 34ch;
+  margin-top: 16px;
+}
+.visit figcaption strong {
+  font-weight: 620;
+  font-size: 1.25rem;
+  letter-spacing: -0.03em;
+}
+.visit figcaption span {
+  color: #5d5952;
+  line-height: 1.4;
+}
+.visit__end {
+  flex: none;
+  width: 1px;
+}
+.visit__foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 28px var(--g) 0;
+  font: 500 0.74rem var(--mono);
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.visit__count b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.visit__room {
+  min-width: 12em;
+  color: var(--ink);
+}
+.visit__bar {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.visit__bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Ordinateur, animations permises : la section est épinglée et la piste glisse au défilement. */
+.visit.is-pinned {
+  height: 100vh;
+  padding: 0;
+}
+.visit.is-pinned .visit__track {
+  height: 100%;
+  width: max-content;
+  align-items: center;
+  overflow: visible;
+  scroll-snap-type: none;
+  gap: clamp(50px, 6vw, 120px);
+  padding-right: 8vw;
+  will-change: transform;
+}
+.visit__intro--slide,
+.visit.is-pinned .visit__intro--head {
+  display: none;
+}
+.visit__intro--head {
+  margin: 0 var(--g) clamp(28px, 6vw, 48px);
+}
+.visit.is-pinned .visit__intro--slide {
+  display: grid;
+}
+.visit.is-pinned .visit__intro {
+  width: min(36vw, 600px);
+  margin-right: 2vw;
+}
+.visit.is-pinned .visit__item {
+  width: auto;
+}
+.visit.is-pinned .visit__img {
+  height: 58vh;
+}
+.visit.is-pinned .visit__item--0 {
+  align-self: flex-start;
+  margin-top: 11vh;
+}
+.visit.is-pinned .visit__item--0 .visit__img {
+  height: 54vh;
+}
+.visit.is-pinned .visit__item--1 {
+  align-self: flex-end;
+  margin-bottom: 13vh;
+}
+.visit.is-pinned .visit__item--1 .visit__img {
+  height: 46vh;
+}
+.visit.is-pinned .visit__item--2 .visit__img {
+  height: 62vh;
+}
+.visit.is-pinned .visit__foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 26px;
+  margin: 0 var(--g);
+}
+@media (max-width: 899px) {
+  .visit__room {
+    min-width: 0;
+    flex: 1;
+  }
+  .visit__bar {
+    display: none;
+  }
 }

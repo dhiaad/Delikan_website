@@ -62,11 +62,15 @@ export function Mentions() {
             Conventionnement : {LEGAL.convention} Organisme : Assurance Maladie.
           </p>
           <p className="muted">
-            Le Dr Delikan exerce l’omnipratique. L’implantologie, l’odontologie chirurgicale et la parodontologie sont des
-            orientations de sa pratique : elles ne constituent pas des spécialités au sens du Code de la santé publique.
-            Les diplômes universitaires (D.U.) et le certificat d’études supérieures (C.E.S.) mentionnés sur ce site ne
-            sont pas des spécialités.
+            Le Dr Delikan est omnipraticien : son orientation déclarée à l’Ordre est l’omnipratique (réalisation de
+            l’ensemble des orientations). L’implantologie et la chirurgie occupent une large part de sa pratique : ce ne
+            sont pas des spécialités au sens du Code de la santé publique. Les diplômes universitaires (D.U.) et le
+            certificat d’études supérieures (C.E.S.) mentionnés sur ce site ne sont pas des spécialités.
           </p>
+        </Block>
+
+        <Block title="Encart ordinal">
+          <Ordre />
         </Block>
 
         <Block title="Directeur de la publication">
@@ -98,6 +102,70 @@ export function Mentions() {
         </Block>
       </div>
     </section>
+  )
+}
+
+// Encart ordinal : informations déclarées par le praticien à l'Ordre national des chirurgiens-dentistes, reprises
+// telles qu'elles figurent sur sa fiche (spécialités qualifiées et orientations professionnelles).
+const SPECIALITES = ['Chirurgie orale', 'Médecine bucco-dentaire', 'Orthopédie dento-faciale | Orthodontie']
+const ORIENTATIONS = [
+  ['Omnipratique (réalisation de l’ensemble des orientations)', true],
+  ['Endodontie'],
+  ['Odontologie chirurgicale'],
+  ['Odontologie conservatrice'],
+  ['Odontologie pédiatrique'],
+  ['Orthodontie'],
+  ['Parodontologie'],
+  ['Prothèse'],
+  ['Traitement des dysfonctions oro-faciales'],
+]
+const Check = ({ on, children }) => (
+  <li className={on ? 'is-on' : ''}>
+    <span className="ordre__box" aria-hidden>
+      {on ? '✓' : ''}
+    </span>
+    {children}
+    <span className="sr-only">{on ? ' : oui' : ' : non'}</span>
+  </li>
+)
+
+export function Ordre() {
+  return (
+    <div className="ordre" id="ordre">
+      <p className="ordre__head">Docteur</p>
+      <p>
+        Nom : <strong>Delikan</strong>
+        <br />
+        Prénom : <strong>Ibrahim</strong>
+        <br />
+        N° RPPS : <strong>{CABINET.rpps}</strong>
+      </p>
+      <p className="ordre__note">Les informations énoncées ci-dessous relèvent de la responsabilité pleine de ce praticien.</p>
+      <div className="ordre__group ordre__group--off">
+        <p className="ordre__head">Spécialiste qualifié(e) en</p>
+        <ul>
+          {SPECIALITES.map((s) => (
+            <Check key={s}>{s}</Check>
+          ))}
+        </ul>
+        <p className="ordre__note">Ces spécialités sont reconnues par le Conseil national de l’Ordre.</p>
+      </div>
+      <div className="ordre__group">
+        <p className="ordre__head">Omnipraticien</p>
+        <p>Orientations professionnelles des disciplines odontologiques :</p>
+        <ul>
+          {ORIENTATIONS.map(([o, on]) => (
+            <Check key={o} on={on}>
+              {o}
+            </Check>
+          ))}
+        </ul>
+        <p className="ordre__note">
+          Les orientations professionnelles ne sont ni une spécialité reconnue, ni une compétence. Il s’agit d’une
+          pratique personnelle déclarative non attestée par le Conseil national de l’Ordre.
+        </p>
+      </div>
+    </div>
   )
 }
 
@@ -171,6 +239,11 @@ export function Confidentialite() {
           )}
           <p>
             Les polices de caractères sont hébergées avec le site : aucune requête n’est envoyée à Google Fonts.
+          </p>
+          <p>
+            <strong>Météo.</strong> La météo de Saint-Estève affichée en bas de page provient d’Open-Meteo
+            (open-meteo.com). Votre navigateur interroge directement ce service, qui reçoit donc votre adresse IP comme
+            pour tout site consulté ; aucune donnée vous concernant ne lui est transmise et aucun cookie n’est déposé.
           </p>
         </Block>
 

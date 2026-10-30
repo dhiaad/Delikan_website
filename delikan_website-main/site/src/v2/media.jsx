@@ -91,7 +91,7 @@ export function FilmPlayer() {
 // Les lointaines sont nombreuses, minuscules et fixes ; les proches, rares et plus nettes, s'écartent lentement du
 // centre, comme si l'on avançait doucement. La souris décale légèrement les plans (parallaxe). Immobile si les
 // animations sont réduites.
-function Space({ active }) {
+export function Space({ active, className = 'growfilm__space' }) {
   const ref = useRef(null)
   useEffect(() => {
     if (!active) return
@@ -198,12 +198,11 @@ function Space({ active }) {
       window.removeEventListener('pointermove', onMove)
     }
   }, [active])
-  return <canvas ref={ref} className="growfilm__space" />
+  return <canvas ref={ref} className={className} />
 }
 
 // Film de l'accueil, dans la scène qui s'ouvre (Grow). Le film est une suite d'images (WebP) dessinées sur un canevas :
-// chaque position de défilement affiche immédiatement la bonne image, en avant comme en arrière, et deux images
-// voisines sont fondues l'une dans l'autre pour un mouvement parfaitement fluide. À la dernière image, une rotation
+// chaque position de défilement affiche immédiatement la bonne image, en avant comme en arrière, toujours nette. À la dernière image, une rotation
 // continue de l'implant prend le relais (vidéo bouclée sans couture, raccordée sur la fin du film).
 // Paysage 1920 × 1080 sur ordinateur, vertical 900 × 1600 sur téléphone.
 const FRAMES = 245
@@ -229,14 +228,15 @@ export function GrowFilm() {
     let raf = 0
     let alive = true
 
-    // Dessin « cover » d'une image, avec une opacité (fondu entre deux images voisines).
-    const cover = (img, alpha) => {
+    // Dessin « cover » d'une image. Une seule image à la fois : au ralenti, un fondu entre deux images voisines
+    // les superposait et donnait un effet de flou (double image).
+    const cover = (img) => {
       const cw = cv.width
       const ch = cv.height
       const k = Math.max(cw / img.naturalWidth, ch / img.naturalHeight)
       const w = img.naturalWidth * k
       const h = img.naturalHeight * k
-      ctx.globalAlpha = alpha
+      ctx.imageSmoothingQuality = 'high'
       ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h)
     }
     const nearest = (i) => {
@@ -247,14 +247,8 @@ export function GrowFilm() {
       return -1
     }
     const draw = () => {
-      const a = Math.floor(shown)
-      const ia = nearest(a)
-      if (ia < 0) return
-      cover(imgs[ia], 1)
-      const b = Math.min(FRAMES - 1, a + 1)
-      const f = shown - a
-      if (f > 0.01 && imgs[b]?.complete && imgs[b].naturalWidth) cover(imgs[b], f)
-      ctx.globalAlpha = 1
+      const i = nearest(Math.round(shown))
+      if (i >= 0) cover(imgs[i])
     }
     const tick = () => {
       raf = 0
