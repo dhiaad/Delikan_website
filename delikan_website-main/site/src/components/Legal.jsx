@@ -227,7 +227,9 @@ export function Confidentialite() {
             <strong>Journaux techniques.</strong> Comme pour tout site, l’hébergeur enregistre des journaux (adresse IP,
             date, page consultée, navigateur) nécessaires à la sécurité et au bon fonctionnement du site. Base légale :
             intérêt légitime (art. 6.1.f RGPD). Conservation : 12 mois au plus. Destinataire : l’hébergeur (voir les{' '}
-            <a {...linkProps('mentions-legales')}>mentions légales</a>).
+            <a {...linkProps('mentions-legales')}>mentions légales</a>). L’hébergeur étant établi aux
+            États-Unis, ces données peuvent y être traitées ; Cloudflare adhère au cadre de protection des données
+            UE–États-Unis (Data Privacy Framework).
           </p>
           {audience && (
             <p>

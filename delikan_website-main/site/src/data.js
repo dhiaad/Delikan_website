@@ -129,12 +129,12 @@ export const NAV_PAGES = PAGES.filter((p) => !p.hidden)
 export const LEGAL = {
   editeur: 'Dr Ibrahim Delikan, chirurgien-dentiste, exerçant à titre libéral',
   email: 'cabinetdelikan@gmail.com',
-  siret: null, // numéro SIRET du cabinet
+  siret: '951 557 701 00046',
   structure: null, // forme d'exercice si société (SELARL, SCM…), sinon laisser null
   diplome: 'Diplôme de docteur en chirurgie dentaire, faculté dentaire de l’université de Damas (Syrie), 1995',
   ordre: 'Ordre national des chirurgiens-dentistes, conseil départemental des Pyrénées-Orientales',
   directeur: 'Dr Ibrahim Delikan',
-  hebergeur: null, // nom, adresse et téléphone de l'hébergeur du site (ex. Netlify, OVH…)
+  hebergeur: 'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis · +1 888 993 5273 · cloudflare.com',
   conception: 'Site conçu sur mesure pour le cabinet.',
   accessibilite: null, // accès au cabinet : plain-pied, ascenseur, place PMR… (registre public d'accessibilité)
   convention: 'Votre chirurgien-dentiste est conventionné.',

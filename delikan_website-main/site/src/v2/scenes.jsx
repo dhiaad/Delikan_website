@@ -49,8 +49,12 @@ export function Grow({ media, children }) {
           clearTimeout(idle)
           idle = setTimeout(release, 220)
         }
-        function release() {
-          if (touching) return wait()
+        let released = false
+        function release(now = false) {
+          if (released) return
+          if (touching && !now) return wait()
+          released = true
+          clearTimeout(idle)
           listen(false)
           const len = st.end - st.start
           const y = window.scrollY
@@ -66,7 +70,12 @@ export function Grow({ media, children }) {
           end: () => `+=${window.innerHeight * 4.5}`,
           pin: true,
           onUpdate: (self) => {
-            if (done) return
+            // Film fini et le visiteur remonte sans s'être arrêté : on libère tout de suite, sinon il repasserait
+            // sur toute la longueur de l'épinglage (4,5 écrans) avec une image figée, comme s'il défilait sur place.
+            if (done) {
+              if (self.direction < 0) release(true)
+              return
+            }
             const p = self.progress
             open.progress(Math.min(1, p / 0.16))
             end.progress(Math.max(0, (p - 0.9) / 0.1))
