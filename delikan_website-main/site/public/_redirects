@@ -1,3 +1,0 @@
-# Netlify / Cloudflare Pages : toutes les adresses du site sont servies par index.html (routage côté navigateur).
-# Les fichiers existants (images, robots.txt, sitemap.xml…) restent servis tels quels.
-/*    /index.html   200

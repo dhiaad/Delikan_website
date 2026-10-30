@@ -1,7 +1,7 @@
 // Mise en ligne : adresse du site (sitemap, image de partage, liens canoniques) et outil de mesure d'audience.
 // À compléter avant la publication.
 export const SITE = {
-  url: null, // ex. 'https://www.cabinet-delikan.fr' — l'adresse définitive du site, sans « / » final
+  url: 'https://cabinet-delikan.fr', // adresse définitive du site, sans « / » final
   // Mesure d'audience respectueuse de la vie privée, chargée seulement après accord dans la bannière cookies.
   // Plausible : { provider: 'plausible', domain: 'cabinet-delikan.fr' } ; Matomo : { provider: 'matomo', url, siteId }.
   analytics: null,
