@@ -374,6 +374,7 @@ export { Tag }
 export function Visit({ items, intro }) {
   const root = useRef(null)
   const [cur, setCur] = useState(0)
+  const [flipped, setFlipped] = useState({}) // seconde photo affichée au toucher, pièce par pièce
 
   useGSAP(
     () => {
@@ -399,7 +400,7 @@ export function Visit({ items, intro }) {
         })
         el.querySelectorAll('.visit__item').forEach((item, i) => {
           gsap.fromTo(
-            item.querySelector('img'),
+            item.querySelectorAll('img'),
             { xPercent: 6 },
             {
               xPercent: -6,
@@ -457,8 +458,21 @@ export function Visit({ items, intro }) {
             <span className="visit__n" aria-hidden>
               {n(i)}
             </span>
-            <div className="visit__img">
+            {/* Deux photos par pièce : la seconde apparaît au survol de la souris, ou en touchant la photo. */}
+            <div
+              className={`visit__img ${v.img2 ? 'has-two' : ''} ${flipped[i] ? 'is-flipped' : ''}`}
+              onPointerUp={(e) => v.img2 && e.pointerType !== 'mouse' && setFlipped((f) => ({ ...f, [i]: !f[i] }))}
+            >
               <Picture name={v.img} alt={v.alt || v.title} sizes="(min-width: 900px) 40vw, 80vw" />
+              {v.img2 && (
+                <>
+                  <Picture name={v.img2} alt={v.alt2 || v.title} sizes="(min-width: 900px) 40vw, 80vw" className="visit__alt" />
+                  <span className="visit__dots" aria-hidden>
+                    <i />
+                    <i />
+                  </span>
+                </>
+              )}
             </div>
             <figcaption>
               <strong>{v.title}</strong>

@@ -252,6 +252,13 @@ export const PHOTOS = {
     brief: 'L’appareil de radiographie 3D en entier, porte ouverte, pièce bien éclairée. Si possible, l’écran affiche une image 3D anonyme.',
     tips: ['Reculer au maximum', 'Aucun écran patient visible'],
   },
+  // Secondes photos de la visite, affichées au survol (ou au toucher) de chaque pièce.
+  'entree-b': { ready: true, title: 'L’entrée, vue du portail' },
+  'accueil-b': { ready: true, title: 'Le couloir d’accueil' },
+  'attente-b': { ready: true, title: 'Coin de la salle d’attente' },
+  'soins-2-b': { ready: true, title: 'Le poste de la salle de soins' },
+  'radio-b': { ready: true, title: 'La salle de radio' },
+  'soins-1-b': { ready: true, title: 'Le fauteuil de la seconde salle' },
 }
 
 // Le praticien. Bio rédigée à partir des diplômes connus : à faire relire par le Dr Delikan.
@@ -498,12 +505,12 @@ export const FAQ = [
 
 // `img` correspond aux fichiers générés par scripts/optimize-images.mjs.
 export const VISITE = [
-  { img: 'entree', alt: 'L’entrée du cabinet dentaire, avec la plaque du Dr Ibrahim Delikan, sous les arbres', title: 'L’entrée', text: 'Un cabinet au calme, à l’ombre des arbres, facile d’accès.' },
-  { img: 'accueil', alt: 'La secrétaire du cabinet à l’accueil, au téléphone', title: 'L’accueil', text: 'Notre équipe vous reçoit et répond à toutes vos questions.' },
-  { img: 'attente', alt: 'La salle d’attente lumineuse, avec ses fauteuils et sa table basse', title: 'La salle d’attente', text: 'Un espace chaleureux pour patienter en toute sérénité.' },
-  { img: 'soins-2', alt: 'La salle de soins : fauteuil dentaire, poste de travail et écran', title: 'La salle de soins', text: 'Un équipement moderne dans un environnement lumineux.' },
-  { img: 'soins-1', alt: 'La seconde salle de soins : fauteuil dentaire gris, bureau de consultation et meubles blancs, sous une fenêtre', title: 'Le second fauteuil', text: 'Deux salles de soins pour mieux vous recevoir.' },
-  { img: 'radio', alt: 'L’appareil de radiographie 3D du cabinet, avec une radio panoramique à l’écran', title: 'La radio 3D', text: 'Une imagerie en trois dimensions sur place, pour un diagnostic précis.' },
+  { img: 'entree', img2: 'entree-b', alt2: 'Le portail du cabinet et la porte d’entrée, au fond de la cour arborée', alt: 'L’entrée du cabinet dentaire, avec la plaque du Dr Ibrahim Delikan, sous les arbres', title: 'L’entrée', text: 'Un cabinet au calme, à l’ombre des arbres, facile d’accès.' },
+  { img: 'accueil', img2: 'accueil-b', alt2: 'Le couloir lumineux qui mène de l’entrée aux salles', alt: 'La secrétaire du cabinet à l’accueil, au téléphone', title: 'L’accueil', text: 'Notre équipe vous reçoit et répond à toutes vos questions.' },
+  { img: 'attente', img2: 'attente-b', alt2: 'Fauteuils en velours et grande fougère dans la salle d’attente', alt: 'La salle d’attente lumineuse, avec ses fauteuils et sa table basse', title: 'La salle d’attente', text: 'Un espace chaleureux pour patienter en toute sérénité.' },
+  { img: 'soins-2', img2: 'soins-2-b', alt2: 'Le fauteuil, l’écran et la caméra d’empreinte numérique de la salle de soins', alt: 'La salle de soins : fauteuil dentaire, poste de travail et écran', title: 'La salle de soins', text: 'Un équipement moderne dans un environnement lumineux.' },
+  { img: 'soins-1', img2: 'soins-1-b', alt2: 'Le fauteuil gris de la seconde salle de soins, la radio murale et la fenêtre sur les arbres', alt: 'La seconde salle de soins : fauteuil dentaire gris, bureau de consultation et meubles blancs, sous une fenêtre', title: 'Le second fauteuil', text: 'Deux salles de soins pour mieux vous recevoir.' },
+  { img: 'radio', img2: 'radio-b', alt2: 'Le Dr Delikan lance une radio depuis l’extérieur de la salle de radiologie', alt: 'L’appareil de radiographie 3D du cabinet, avec une radio panoramique à l’écran', title: 'La radio 3D', text: 'Une imagerie en trois dimensions sur place, pour un diagnostic précis.' },
 ]
 
 export const ETAPES = [
