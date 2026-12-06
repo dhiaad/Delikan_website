@@ -14,15 +14,11 @@ export function Tag({ children, dot = false, paren = false, className = '' }) {
 }
 
 // Bouton : libellé + carré à flèche. `variant` : dark | light | line.
-export function Btn({ href, children, variant = 'dark', external = false, arrow = '↗', className = '', ...rest }) {
+export function Btn({ href, children, variant = 'dark', external = false, className = '', ...rest }) {
   const ext = external ? { target: '_blank', rel: 'noreferrer' } : {}
   return (
     <a className={`btn2 btn2--${variant} ${className}`} href={href} {...ext} {...rest}>
       <span className="btn2__label">{children}</span>
-      <span className="btn2__arrow" aria-hidden>
-        <span>{arrow}</span>
-        <span>{arrow}</span>
-      </span>
     </a>
   )
 }
@@ -30,7 +26,7 @@ export function Btn({ href, children, variant = 'dark', external = false, arrow 
 // L'unique action principale du site, partout la même : « Prendre rendez-vous » (Doctolib), bouton plein.
 // Les autres actions (téléphone, en savoir plus) sont des boutons secondaires, au trait.
 export const BookBtn = ({ children = 'Prendre rendez-vous', ...p }) => (
-  <Btn href={CABINET.doctolib} external {...p}>
+  <Btn href={CABINET.doctolib} external {...p} variant="gold">
     {children}
   </Btn>
 )

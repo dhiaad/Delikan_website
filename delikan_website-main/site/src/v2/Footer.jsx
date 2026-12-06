@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react'
 import { CABINET, HOURS, NAV_PAGES } from '../data'
 import { linkProps } from '../router'
 import { scrollToId } from '../smoothScroll'
-import Picture from '../components/Picture'
-import { BookBtn, Btn, GpsList, Pop, Tag, WeekHours } from './ui'
+import { GpsList, Pop, Tag, WeekHours } from './ui'
 
 // Heure de Saint-Estève, comme l'horloge de studio du site de référence.
 function useClock() {
@@ -56,7 +55,7 @@ function useWeather() {
   return w
 }
 
-// Grand appel final sur photo, puis pied de page : navigation en grands caractères, coordonnées, mentions.
+// Pied de page : navigation en grands caractères, coordonnées, mentions.
 export default function Footer() {
   const now = useClock()
   const weather = useWeather()
@@ -65,28 +64,6 @@ export default function Footer() {
 
   return (
     <>
-      <section className="cta" data-tone="dark">
-        <div className="cta__photo" aria-hidden>
-          <Picture name="hero" alt="" sizes="100vw" imgClassName="cta__img" />
-        </div>
-        <div className="cta__inner">
-          <h2 className="cta__title" data-lines>
-            Prenons le temps
-            <br />
-            <span>→ d’en parler.</span>
-          </h2>
-          <div className="cta__actions" data-reveal>
-            <BookBtn variant="light" />
-            <Btn href={CABINET.phoneHref} variant="ghost" arrow="↗">
-              {CABINET.phone}
-            </Btn>
-          </div>
-          <p className="cta__note" data-reveal>
-            Consultations uniquement sur rendez-vous · Urgence le soir et le week-end : 15
-          </p>
-        </div>
-      </section>
-
       <footer className="foot" data-tone="dark">
         <div className="foot__grid">
           <nav className="foot__nav" aria-label="Pages du site">

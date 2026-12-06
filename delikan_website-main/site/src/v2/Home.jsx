@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { CABINET, DOCTOR, FAQ, HOURS, SOINS } from '../data'
 import { linkProps } from '../router'
 import Picture from '../components/Picture'
-import { Seal } from '../components/Logo'
 import { BookBtn, Btn, GpsList, Pop, Split, Tag, WeekHours } from './ui'
 import { BigList, Faq, Grow, Journey, More, Quotes } from './scenes'
 import { GrowFilm } from './media'
@@ -42,63 +41,45 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. Premier écran : colonne d'introduction à gauche, très grand titre à droite, puis la photo. */}
-      <section className="hero2" id="top">
-        <Split
-          aside={
-            <div className="hero2__aside">
-              <p className="hero2__intro">
-                Cabinet dentaire à Saint-Estève. Le {CABINET.doctor} vous reçoit pour vos implants, vos chirurgies et
-                les soins de toute la famille, avec le temps d’expliquer chaque étape.
-              </p>
-              <div data-reveal data-delay="0.15">
-                <BookBtn />
-              </div>
-              <Tag paren className="hero2__note">
-                Implantologie &amp; chirurgie dentaire
-              </Tag>
-            </div>
-          }
-        >
+      {/* 1. Premier écran : la photo en fond sur tout l'écran, le texte en clair par-dessus. */}
+      <section className="hero2" id="top" data-tone="dark">
+        <div className="hero2__bg">
+          <div data-parallax className="hero2__parallax">
+            <Picture
+              name="hero"
+              alt="Le Dr Delikan explique une radiographie panoramique à un patient"
+              eager
+              sizes="100vw"
+            />
+          </div>
+        </div>
+        {/* Disposition reprise du site Qamar : grand titre en bas à gauche, texte et boutons en bas à droite. */}
+        <div className="hero2__inner">
           <h1 className="display hero2__title" data-lines>
-            Des soins précis, <em>expliqués</em> pas à pas.
+            Votre
+            <br />
+            cabinet dentaire
+            <br />
+            à <span className="hero2__accent">Saint-Estève.</span>
           </h1>
-          <div className="hero2__media">
-            <div className="hero2__frame">
-              <div data-parallax className="hero2__parallax">
-                <Picture
-                  name="hero"
-                  alt="Le Dr Delikan explique une radiographie panoramique à un patient"
-                  eager
-                  sizes="(min-width: 900px) 75vw, 100vw"
-                />
-              </div>
-            </div>
-            <div className="hero2__cards">
-              <div className="chip" data-reveal data-delay="0.3">
-                <span className="chip__icon">
-                  <Seal compact />
-                </span>
-                <span>
-                  <strong>4 diplômes universitaires en implantologie et parodontologie</strong>
-                  <Tag>Formation · 2003 – 2023</Tag>
-                </span>
-              </div>
-              <div className="chip" data-reveal data-delay="0.45">
-                <span className="chip__icon chip__icon--txt">3D</span>
-                <span>
-                  <strong>Radio 3D et empreinte numérique, sur place</strong>
-                  <Tag>Équipement · cabinet</Tag>
-                </span>
-              </div>
+          <div className="hero2__side">
+            <p className="hero2__intro">
+              Le {CABINET.doctor} vous reçoit chaleureusement pour vos implants, vos chirurgies et les soins de toute la
+              famille.
+            </p>
+            <div className="hero2__actions">
+              <BookBtn variant="light" />
+              <Btn variant="ghost" {...linkProps('cabinet')}>
+                Découvrir le cabinet
+              </Btn>
             </div>
           </div>
-        </Split>
+        </div>
       </section>
 
       {/* 2. Infos pratiques, en grille (comme la grille de logos du site de référence). */}
       <section className="infos2">
-        <Split aside={<Tag dot>Infos pratiques</Tag>} sticky={false}>
+        <div className="infos2__wrap">
           <div className="infos2__grid">
             <div data-reveal>
               <Pop
@@ -137,21 +118,7 @@ export default function Home() {
               <Tag>Rendez-vous en ligne ↗</Tag>
             </a>
           </div>
-        </Split>
-      </section>
-
-      {/* 3. Manifeste : le texte s'allume mot à mot. */}
-      <section className="statement" data-tone="dark">
-        <Split aside={<Tag paren>Notre approche</Tag>}>
-          <p className="statement__text" data-words>
-            Un soin réussi commence bien avant le fauteuil. Par un examen complet, un plan clair, et le temps de répondre
-            à chacune de vos questions.
-          </p>
-          <p className="statement__text statement__text--soft" data-words>
-            Ici, on explique avant d’agir, on propose plusieurs options quand elles existent, et rien n’est décidé à
-            votre place.
-          </p>
-        </Split>
+        </div>
       </section>
 
       {/* 4. Le film de l'implant s'ouvre jusqu'à remplir l'écran. */}

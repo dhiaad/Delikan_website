@@ -18,7 +18,7 @@ import Picture from '../components/Picture'
 import MapConsent from '../components/MapConsent'
 import { Mentions, Confidentialite, Cgu } from '../components/Legal'
 import { BookBtn, Btn, Split, Tag } from './ui'
-import { Faq, Journey, More, Quotes, Visit } from './scenes'
+import { Faq, Journey, Quotes, Visit } from './scenes'
 import { Space } from './media'
 
 // La dentition 3D (Three.js) n'est chargée que sur la page du cabinet, et seulement quand sa section approche :
@@ -165,10 +165,24 @@ export function Soins({ page }) {
   const [open, setOpen] = useState(0)
   return (
     <>
-      <PageHead page={page} />
-      <section className="soins2" id="soins">
-        <Split aside={<Tag dot>{SOINS.length} domaines de soin</Tag>}>
-          <ol className="soins2__list">
+      {/* Pas de grand titre : l'explication à gauche reste fixe pendant qu'on fait défiler la liste des soins. */}
+      <section className="soins2 soins2--page" id="top">
+        <h1 className="sr-only">
+          {page.title} {page.em}
+        </h1>
+        <Split
+          aside={
+            <div className="phead__aside">
+              <Tag className="phead__crumbs">
+                <a {...linkProps('accueil')}>Accueil</a> / {page.label}
+              </Tag>
+              <p>{page.lead}</p>
+              <BookBtn />
+              <Tag dot>{SOINS.length} domaines de soin</Tag>
+            </div>
+          }
+        >
+          <ol className="soins2__list" id="soins">
             {SOINS.map((s, i) => {
               const on = open === i
               return (
@@ -195,7 +209,6 @@ export function Soins({ page }) {
               )
             })}
           </ol>
-          <More page="implantologie">Le traitement implantaire en détail</More>
         </Split>
       </section>
     </>

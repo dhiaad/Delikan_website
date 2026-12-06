@@ -181,7 +181,7 @@ main:focus {
   align-items: center;
   gap: 12px;
   height: 42px;
-  padding: 0 5px 0 14px;
+  padding: 0 18px;
   border-radius: 4px;
   font: 550 0.92rem/1 var(--sans);
   letter-spacing: -0.01em;
@@ -207,36 +207,19 @@ main:focus {
   border: 1px solid rgba(232, 230, 223, 0.35);
   color: var(--stone);
 }
-.btn2__arrow {
-  position: relative;
-  display: grid;
-  width: 32px;
-  height: 32px;
-  overflow: hidden;
-  border-radius: 3px;
-  background: rgba(127, 120, 110, 0.28);
-  font-size: 0.85rem;
-}
-.btn2__arrow span {
-  grid-area: 1 / 1;
-  display: grid;
-  place-items: center;
-  transition: transform 0.5s var(--ease);
-}
-.btn2__arrow span:last-child {
-  transform: translate(-100%, 100%);
-}
-.btn2:hover .btn2__arrow span:first-child {
-  transform: translate(100%, -100%);
-}
-.btn2:hover .btn2__arrow span:last-child {
-  transform: none;
-}
 .btn2--dark:hover {
   background: var(--gold-deep);
 }
 .btn2--light:hover {
   background: var(--gold);
+}
+/* Bouton « Prendre rendez-vous » : doré partout sur le site. */
+.btn2--gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+.btn2--gold:hover {
+  background: #d3b685;
 }
 
 /* Grille : colonne étroite + contenu --------------------------------------------------------------- */
@@ -381,38 +364,72 @@ main:focus {
 
 /* Accueil · premier écran -------------------------------------------------------------------------- */
 
+/* Photo en fond sur tout l'écran ; le texte, en clair, est calé en bas. */
 .hero2 {
-  padding-top: 112px;
-}
-.hero2__aside {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  min-height: calc(100svh - 140px);
+  min-height: 100svh;
+  padding: 112px 0 10svh; /* comme Qamar : environ 10 % de la hauteur sous les boutons */
+}
+.hero2__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+}
+/* Voile sombre : plus dense en bas (texte) et en haut (barre), léger au milieu pour laisser voir la photo. */
+.hero2__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(15, 14, 12, 0.7) 0%, rgba(15, 14, 12, 0.45) 45%, rgba(15, 14, 12, 0.35) 75%, rgba(15, 14, 12, 0.55) 100%),
+    linear-gradient(to right, rgba(15, 14, 12, 0.45) 0%, rgba(15, 14, 12, 0) 45%);
 }
 .hero2__intro {
   margin: 0;
   font-weight: 560;
-  font-size: clamp(1.15rem, 1.45vw, 1.4rem);
-  line-height: 1.18;
+  font-size: clamp(1.15rem, 1.3vw, 1.6rem);
+  line-height: 1.4;
   letter-spacing: -0.025em;
 }
-.hero2__note {
-  margin-top: auto;
+/* Comme sur le site Qamar : titre en bas à gauche, texte et boutons en bas à droite, alignés en bas. */
+.hero2__inner {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: end;
+  column-gap: clamp(32px, 6vw, 120px);
+  padding-inline: clamp(20px, 3.3vw, 64px);
 }
+/* Proportions du site Qamar : titre vers 4,9 vw, aligné en bas mais un peu plus haut que les boutons. */
 .hero2__title {
-  max-width: 11.5ch;
+  max-width: none;
+  margin-bottom: 0.55em;
+  font-size: clamp(2.9rem, 4.9vw, 7rem);
+  color: #fff;
 }
-.hero2__media {
-  position: relative;
-  margin-top: clamp(36px, 4.5vw, 72px);
+.hero2__accent {
+  color: var(--gold);
 }
-.hero2__frame {
-  position: relative;
-  aspect-ratio: 16 / 8.4;
-  overflow: hidden;
-  border-radius: 4px;
-  background: var(--stone-2);
+.hero2__side {
+  display: grid;
+  gap: 14px;
+  max-width: 560px;
+}
+.hero2__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+/* Boutons plus grands, comme ceux du site Qamar. */
+.hero2__actions .btn2 {
+  height: clamp(48px, 3.7vw, 72px);
+  padding: 0 clamp(18px, 1.6vw, 30px);
+  font-size: clamp(0.92rem, 0.95vw, 1.1rem);
 }
 .hero2__parallax {
   position: absolute;
@@ -429,14 +446,6 @@ main:focus {
 }
 .hero2__parallax img {
   object-position: 60% 45%;
-}
-.hero2__cards {
-  position: absolute;
-  left: 14px;
-  top: 14px;
-  display: grid;
-  gap: 8px;
-  width: min(360px, calc(100% - 28px));
 }
 .chip {
   display: flex;
@@ -478,19 +487,22 @@ main:focus {
 }
 
 /* Infos pratiques. */
+/* Collé directement sous la photo d'accueil, sans marge. */
 .infos2 {
-  padding: clamp(70px, 8vw, 120px) 0;
+  padding: 0;
+}
+.infos2__wrap {
+  padding-inline: var(--g);
 }
 .infos2__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
 }
 .infos2__grid > * {
   display: grid;
   gap: 10px;
   align-content: start;
-  padding: 26px 18px 30px 0;
+  padding: 20px 18px 20px 0;
   border-right: 1px solid var(--line);
   text-decoration: none;
 }
@@ -1176,6 +1188,16 @@ main:focus {
 .soins2 {
   padding: 0 0 var(--sec);
 }
+/* Page Soins sans grand titre : la liste commence en haut, l'explication de gauche reste fixe. */
+.soins2--page {
+  padding-top: 120px;
+}
+.soins2--page .split__aside.is-sticky {
+  top: 120px;
+}
+.soins2--page .phead__aside .tag:last-child {
+  margin-top: 18px;
+}
 .soins2__list {
   margin: 0;
   padding: 0;
@@ -1207,7 +1229,7 @@ main:focus {
   font-size: clamp(1.9rem, 4vw, 4.2rem);
   line-height: 1.02;
   letter-spacing: -0.05em;
-  color: var(--dim);
+  color: var(--ink);
   transition: color 0.4s;
 }
 .soins2__list button:hover .soins2__title,
@@ -1605,23 +1627,16 @@ main:focus {
   .hero2 {
     padding-top: 96px;
   }
-  .hero2 .split {
-    display: flex;
-    flex-direction: column-reverse;
+  .hero2__inner {
+    grid-template-columns: 1fr;
+    align-content: end;
+    row-gap: 22px;
   }
-  .hero2__aside {
-    min-height: 0;
+  .hero2__title {
+    margin-bottom: 0;
   }
-  .hero2__note {
-    margin-top: 6px;
-  }
-  .hero2__frame {
-    aspect-ratio: 4 / 3.4;
-  }
-  .hero2__cards {
-    position: static;
-    width: 100%;
-    margin-top: 10px;
+  .hero2__parallax img {
+    object-position: 62% 40%;
   }
   .chip {
     background: var(--paper);
@@ -1630,7 +1645,7 @@ main:focus {
     grid-template-columns: 1fr 1fr;
   }
   .infos2__grid > * {
-    padding: 20px 14px 22px 0 !important;
+    padding: 16px 14px 16px 0 !important;
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
