@@ -8,7 +8,8 @@ import { MQ } from '../smoothScroll'
 //   data-lines    : titre révélé ligne par ligne derrière un masque ;
 //   data-reveal   : bloc qui monte en fondu (data-delay en secondes) ;
 //   data-words    : texte qui s'allume mot à mot au rythme du défilement ;
-//   data-parallax : image qui glisse doucement dans son cadre.
+//   data-parallax : image qui glisse doucement dans son cadre ;
+//   data-frame    : photo encadrée qui se pose doucement au défilement (galerie du cabinet).
 // Rien ne bouge si le visiteur a demandé moins d'animations.
 export function useReveals(scope, deps = []) {
   useGSAP(
@@ -64,6 +65,14 @@ export function useReveals(scope, deps = []) {
               },
             )
           })
+        })
+        // data-frame : dans son cadre, la photo se pose doucement (léger zoom arrière) au rythme du défilement.
+        gsap.utils.toArray('[data-frame] img').forEach((img) => {
+          gsap.fromTo(
+            img,
+            { scale: 1.14 },
+            { scale: 1, ease: 'none', scrollTrigger: { trigger: img.closest('[data-frame]'), start: 'top bottom', end: 'bottom 45%', scrub: true } },
+          )
         })
         gsap.utils.toArray('[data-parallax]').forEach((el) => {
           gsap.fromTo(

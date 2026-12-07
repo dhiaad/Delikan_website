@@ -130,12 +130,14 @@ main:focus {
   font-size: clamp(2.3rem, 5.2vw, 5.6rem);
   line-height: 0.95;
 }
+/* Aucun italique sur le site : les mots mis en avant gardent seulement leur couleur dorée. */
+em,
+i,
+cite {
+  font-style: normal;
+}
 .display em,
 .statement__text em {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.03em;
   color: var(--gold-deep);
 }
 [data-tone='dark'] .display em {
@@ -746,6 +748,10 @@ main:focus {
 .praticien {
   padding: var(--sec) 0;
 }
+/* Page Dr Delikan : la suite arrive juste sous le titre, sans grand vide. */
+.phead + .praticien {
+  padding-top: 0;
+}
 .praticien__photo {
   aspect-ratio: 4 / 5;
   overflow: hidden;
@@ -1104,6 +1110,10 @@ main:focus {
 .formations {
   padding: var(--sec) 0;
 }
+/* Page Implantologie sans en-tête : la section de l'implant démarre sous la barre de navigation. */
+.film-sec--first {
+  padding-top: 130px;
+}
 .engage__aside {
   display: grid;
   gap: 20px;
@@ -1185,6 +1195,216 @@ main:focus {
 }
 
 /* Soins · liste dépliable. */
+/* Page « Le cabinet » : une vraie salle d'exposition.
+   Mur gris clair éclairé par des spots, œuvres encadrées (cadre noir et passe-partout blanc, ou cadre en chêne),
+   cartel d'exposition accroché à côté. Une composition par pièce du cabinet, côtés alternés. */
+.galerie {
+  display: grid;
+  gap: clamp(100px, 11vw, 200px);
+  padding: 130px var(--g) var(--sec);
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 30%),
+    #e9e6df;
+}
+.galerie__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 340px);
+  justify-content: center;
+  align-items: center;
+  column-gap: clamp(56px, 7vw, 140px);
+}
+.galerie__item--flip {
+  grid-template-columns: minmax(0, 340px) auto;
+}
+.galerie__item--flip .galerie__frame--main {
+  order: 2;
+}
+/* Spot au plafond : halo de lumière chaude sur le mur, au-dessus de l'œuvre principale. */
+.galerie__item::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: -30%;
+  left: 50%;
+  width: min(1300px, 96vw);
+  height: 130%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(255, 251, 240, 0.9), rgba(255, 251, 240, 0.35) 55%, rgba(255, 251, 240, 0));
+  pointer-events: none;
+}
+.galerie__item > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cadres */
+.galerie__frame {
+  margin: 0;
+}
+.galerie__frame--main {
+  padding: 12px;
+  background: linear-gradient(145deg, #2a2622, #0f0d0b 55%, #24201c);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.06) inset,
+    0 50px 70px -40px rgba(15, 14, 12, 0.55),
+    0 18px 30px -18px rgba(15, 14, 12, 0.4);
+}
+.galerie__frame--main .galerie__mat {
+  padding: clamp(22px, 2.6vw, 48px);
+  background: #fbfaf6;
+  box-shadow: inset 0 0 0 1px rgba(15, 14, 12, 0.05), inset 0 6px 14px -8px rgba(15, 14, 12, 0.35);
+}
+.galerie__frame--oak {
+  padding: 10px;
+  background: linear-gradient(135deg, #c9a878, #a98556 40%, #c4a271 70%, #9c7a4e);
+  box-shadow:
+    0 36px 50px -32px rgba(15, 14, 12, 0.5),
+    0 12px 22px -14px rgba(15, 14, 12, 0.35);
+}
+.galerie__frame--oak .galerie__mat {
+  padding: 0;
+  box-shadow: inset 0 0 0 1px rgba(15, 14, 12, 0.25);
+}
+.galerie__mat {
+  overflow: hidden;
+}
+.galerie__mat picture,
+.galerie__mat img {
+  display: block;
+}
+.galerie__mat img {
+  width: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  box-shadow: inset 0 0 0 1px rgba(15, 14, 12, 0.08);
+}
+.galerie__frame--main img {
+  height: min(calc(100svh - 330px), 720px);
+  min-height: 420px;
+}
+.galerie__frame--oak img {
+  height: min(calc(52svh - 120px), 380px);
+  min-height: 240px;
+}
+
+/* Colonne de côté : la seconde œuvre puis le cartel. */
+.galerie__side {
+  display: grid;
+  gap: clamp(36px, 4vw, 64px);
+  justify-items: start;
+}
+.galerie__item--flip .galerie__side {
+  justify-items: end;
+}
+
+/* Cartel : grand numéro peint sur le mur, puis petite plaque blanche. */
+.galerie__cartel {
+  display: grid;
+  justify-items: start;
+}
+.galerie__item--flip .galerie__cartel {
+  justify-items: end;
+}
+.galerie__num {
+  margin-bottom: 14px;
+  font-family: var(--cond);
+  font-weight: 500;
+  font-size: clamp(3.6rem, 6vw, 6.5rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--gold-deep);
+}
+.galerie__label {
+  width: min(320px, 100%);
+  padding: 20px 22px 18px;
+  background: #fdfcf9;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 10px 22px -14px rgba(15, 14, 12, 0.35);
+}
+.galerie__meta {
+  margin: 0 0 10px;
+  font: 500 0.66rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.galerie__meta span {
+  margin: 0 0.35em;
+  color: var(--gold-deep);
+}
+.galerie__title {
+  margin: 0 0 10px;
+  font-weight: 650;
+  font-size: clamp(1.35rem, 1.7vw, 1.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.galerie__desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.galerie__place {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font: 500 0.62rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+@media (max-width: 899px) {
+  .galerie {
+    gap: 96px;
+    padding-top: 100px;
+  }
+  .galerie__item,
+  .galerie__item--flip {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+  .galerie__item--flip .galerie__frame--main {
+    order: 0;
+  }
+  .galerie__item::before {
+    top: -6%;
+    height: 70%;
+  }
+  .galerie__frame--main {
+    width: 100%;
+    padding: 8px;
+  }
+  .galerie__frame--main .galerie__mat {
+    padding: 16px;
+  }
+  .galerie__frame--oak {
+    width: 62%;
+    padding: 7px;
+  }
+  .galerie__mat img,
+  .galerie__frame--main img,
+  .galerie__frame--oak img {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+  .galerie__side,
+  .galerie__item--flip .galerie__side {
+    justify-items: start;
+    gap: 36px;
+  }
+  .galerie__item--flip .galerie__frame--oak {
+    justify-self: end;
+  }
+  .galerie__label {
+    width: 100%;
+  }
+}
+
 .soins2 {
   padding: 0 0 var(--sec);
 }
@@ -1858,8 +2078,7 @@ picture {
 .quotes blockquote {
   grid-area: 1 / 1;
   margin: 0;
-  font-family: var(--serif);
-  font-style: italic;
+  font-weight: 560;
   font-size: clamp(1.4rem, 2.4vw, 2.3rem);
   line-height: 1.18;
   letter-spacing: -0.02em;
@@ -2997,4 +3216,10 @@ picture {
     height: auto;
     aspect-ratio: 4 / 5;
   }
+}
+
+/* Titres révélés ligne par ligne : le masque laisse passer le bas des lettres (g, p, j) au lieu de les couper. */
+[data-lines] > div {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }

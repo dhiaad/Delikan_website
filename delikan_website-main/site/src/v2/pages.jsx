@@ -10,7 +10,7 @@ import {
   HOURS,
   QUALIFS,
   SOINS,
-  VISITE,
+  GALERIE,
 } from '../data'
 import { linkProps, navigate } from '../router'
 import { scrollToId } from '../smoothScroll'
@@ -18,7 +18,7 @@ import Picture from '../components/Picture'
 import MapConsent from '../components/MapConsent'
 import { Mentions, Confidentialite, Cgu } from '../components/Legal'
 import { BookBtn, Btn, Split, Tag } from './ui'
-import { Faq, Journey, Quotes, Visit } from './scenes'
+import { Faq, Journey, Quotes } from './scenes'
 import { Space } from './media'
 
 // La dentition 3D (Three.js) n'est chargée que sur la page du cabinet, et seulement quand sa section approche :
@@ -90,24 +90,49 @@ function Toc({ items }) {
 export function Cabinet({ page }) {
   return (
     <>
-      <PageHead page={page}>
-        <Toc items={[['visite', 'Visite du cabinet'], ['engagements', 'Nos engagements'], ['etapes', 'Votre première visite']]} />
-      </PageHead>
-
-      <Visit
-        items={VISITE}
-        intro={
-          <>
-            <Tag dot>Visite du cabinet</Tag>
-            <h2 className="display display--m">
-              Entrez, <em>on vous fait visiter.</em>
-            </h2>
-            <p className="visit__hint">
-              {VISITE.length} pièces, de l’entrée à la radio 3D <span aria-hidden>→</span>
-            </p>
-          </>
-        }
-      />
+      {/* Galerie : on entre directement dans le cabinet, une grande photo par pièce, le texte une fois à droite, une fois à gauche. */}
+      <section className="galerie" id="top">
+        <h1 className="sr-only">
+          {page.title} {page.em}
+        </h1>
+        {GALERIE.map((g, i) => {
+          const n = String(i + 1).padStart(2, '0')
+          return (
+            <article key={g.img} className={`galerie__item ${i % 2 ? 'galerie__item--flip' : ''}`}>
+              {/* L'œuvre principale : cadre noir et passe-partout blanc. */}
+              <figure className="galerie__frame galerie__frame--main" data-reveal>
+                <div className="galerie__mat" data-frame>
+                  <Picture name={g.img} alt={g.alt} eager={i === 0} sizes="(min-width: 900px) 40vw, 90vw" />
+                </div>
+              </figure>
+              <div className="galerie__side">
+                {/* La seconde photo de la pièce, plus petite, dans un cadre en chêne. */}
+                {g.img2 && (
+                  <figure className="galerie__frame galerie__frame--oak" data-reveal data-delay="0.15">
+                    <div className="galerie__mat" data-frame>
+                      <Picture name={g.img2} alt={g.alt2} sizes="(min-width: 900px) 22vw, 60vw" />
+                    </div>
+                  </figure>
+                )}
+                {/* Cartel d'exposition : petite plaque accrochée à côté des œuvres. */}
+                <div className="galerie__cartel" data-reveal data-delay="0.25">
+                  <span className="galerie__num" aria-hidden>
+                    {n}
+                  </span>
+                  <div className="galerie__label">
+                    <p className="galerie__meta">
+                      N° {n} / {String(GALERIE.length).padStart(2, '0')} <span>—</span> {g.kind}
+                    </p>
+                    <h2 className="galerie__title">{g.title}</h2>
+                    <p className="galerie__desc">{g.text}</p>
+                    <p className="galerie__place">Cabinet Delikan, Saint-Estève</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          )
+        })}
+      </section>
 
       <section className="engage" id="engagements" data-tone="dark">
         <Split
@@ -227,11 +252,11 @@ export function Implantologie({ page }) {
   const [part, setPart] = useState(-1) // pièce mise en avant dans le modèle 3D, au survol de sa description
   return (
     <>
-      <PageHead page={page}>
-        <Toc items={[['film', 'Un implant, trois pièces'], ['avantages', 'Pourquoi un implant'], ['traitement', 'Le traitement, étape par étape']]} />
-      </PageHead>
-
-      <section className="film-sec" id="film" data-tone="dark">
+      {/* Pas d'en-tête : la page commence directement par l'implant en trois pièces. */}
+      <section className="film-sec film-sec--first" id="film" data-tone="dark">
+        <h1 className="sr-only" id="top">
+          {page.title} {page.em}
+        </h1>
         <Split aside={<Tag dot>De la racine à la dent</Tag>}>
           <div className="film-sec__grid">
             <div>

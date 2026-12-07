@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { CABINET, DOCTOR, FAQ, HOURS, SOINS } from '../data'
+import { CABINET, FAQ, HOURS } from '../data'
 import { linkProps } from '../router'
 import Picture from '../components/Picture'
 import { BookBtn, Btn, GpsList, Pop, Split, Tag, WeekHours } from './ui'
-import { BigList, Faq, Grow, Journey, More, Quotes } from './scenes'
+import { Faq, Grow, Journey, More } from './scenes'
 import { GrowFilm } from './media'
 
 const JOURNEY = [
@@ -121,6 +121,14 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 3. Le parcours du patient. */}
+      <section className="parcours" data-tone="dark">
+        <h2 className="condensed parcours__title" data-lines>
+          Votre parcours
+        </h2>
+        <Journey steps={JOURNEY} thread />
+      </section>
+
       {/* 4. Le film de l'implant s'ouvre jusqu'à remplir l'écran. */}
       <Grow
         media={<GrowFilm />}
@@ -134,54 +142,7 @@ export default function Home() {
         </Btn>
       </Grow>
 
-      {/* 5. Les soins, en grande liste qui s'allume au passage. */}
-      <section className="services">
-        <Split aside={<Tag dot>Ce que nous soignons</Tag>}>
-          <BigList items={SOINS.map((s) => ({ title: s.title, tag: s.tag, link: linkProps('soins') }))} />
-          <More page="soins" n={String(SOINS.length).padStart(2, '0')}>
-            Voir tous les soins
-          </More>
-        </Split>
-      </section>
-
-      {/* 6. Le parcours du patient. */}
-      <section className="parcours" data-tone="dark">
-        <h2 className="condensed parcours__title" data-lines>
-          Votre parcours
-        </h2>
-        <Journey steps={JOURNEY} thread />
-      </section>
-
-      {/* 7. Le praticien : portrait collant à gauche, chiffres à droite. */}
-      <section className="praticien praticien--home">
-        <Split
-          aside={
-            <div className="praticien__photo">
-              <Picture name="portrait" alt={`Portrait du ${CABINET.doctor}`} sizes="(min-width: 900px) 24vw, 80vw" />
-            </div>
-          }
-        >
-          <Tag dot>Le praticien</Tag>
-          <h2 className="display display--m" data-lines>
-            {CABINET.doctor}, <em>chirurgien-dentiste.</em>
-          </h2>
-          <p className="praticien__intro" data-words>
-            {DOCTOR.intro}
-          </p>
-          <Quotes />
-          <dl className="figures">
-            {DOCTOR.chiffres.map((c, i) => (
-              <div key={c.t} data-reveal data-delay={i * 0.08}>
-                <dt>{c.n}</dt>
-                <dd>{c.t}</dd>
-              </div>
-            ))}
-          </dl>
-          <More page="docteur">Parcours et formation</More>
-        </Split>
-      </section>
-
-      {/* 8. Questions fréquentes. */}
+      {/* 5. Questions fréquentes. */}
       <section className="faqs" id="faq-accueil">
         <Split
           aside={
