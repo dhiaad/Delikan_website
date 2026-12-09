@@ -40,13 +40,25 @@ export function setScrollLocked(locked) {
 export function scrollToId(id) {
   const target = id === 'top' ? 0 : document.getElementById(id)
   if (target === null) return
-  if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.4 })
+  // Un élément peut demander de l'espace au-dessus de lui (scroll-margin-top en CSS), pour ne pas finir sous la barre.
+  const margin = target ? parseFloat(getComputedStyle(target).scrollMarginTop) || 0 : 0
+  if (lenis) lenis.scrollTo(target, { offset: -margin, duration: 1.4 })
   else if (id === 'top') window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
   else target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
 }
 
-// Remonte en haut sans animation (changement de page).
+// Place la page à une position précise, sans animation (sert à recaler le défilement sans saut visible).
+export function scrollToNow(y) {
+  ScrollTrigger.clearScrollMemory()
+  if (lenis) lenis.scrollTo(y, { immediate: true, force: true })
+  window.scrollTo(0, y)
+}
+
+// Remonte en haut sans animation (changement de page). ScrollTrigger mémorise la position de défilement pour la
+// restaurer lors de ses recalculs : on vide cette mémoire, sinon la nouvelle page s'ouvrirait à la position de
+// l'ancienne (tout en bas après un clic dans le pied de page).
 export function scrollToTopNow() {
+  ScrollTrigger.clearScrollMemory()
   if (lenis) lenis.scrollTo(0, { immediate: true, force: true })
   window.scrollTo(0, 0)
 }

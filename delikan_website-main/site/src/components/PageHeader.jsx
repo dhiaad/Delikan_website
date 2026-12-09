@@ -14,6 +14,9 @@ import { MQ, scrollToId } from '../smoothScroll'
 export default function PageHeader({ page }) {
   const root = useRef(null)
   const sections = page.sections.map((id) => SECTIONS.find((s) => s.id === id))
+  // L'arcade 3D est la signature de la page du cabinet.
+  const arch = page.id === 'cabinet'
+  const cells = sections.length + (arch ? 1 : 0)
 
   useGSAP(
     () => {
@@ -67,8 +70,8 @@ export default function PageHeader({ page }) {
       {sections.length > 1 && (
         <nav className="container page-head__toc" aria-label="Au sommaire de cette page">
           <p className="page-head__toc-title">Au sommaire</p>
-          {/* Cartes + arcade 3D : 2 colonnes à partir de 4 cases, sinon une seule rangée. */}
-          <ol style={{ '--cols': sections.length + 1 > 3 ? 2 : sections.length + 1 }}>
+          {/* Cartes (+ arcade 3D sur la page du cabinet) : 2 colonnes à partir de 4 cases, sinon une rangée. */}
+          <ol style={{ '--cols': cells > 3 ? 2 : cells }}>
             {sections.map((s, i) => (
               <li key={s.id}>
                 <a
@@ -85,9 +88,11 @@ export default function PageHeader({ page }) {
                 </a>
               </li>
             ))}
-            <li className="page-head__arch">
-              <Arch3D />
-            </li>
+            {arch && (
+              <li className="page-head__arch">
+                <Arch3D />
+              </li>
+            )}
           </ol>
         </nav>
       )}

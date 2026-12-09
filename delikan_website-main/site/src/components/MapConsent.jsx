@@ -1,30 +1,13 @@
-import { useState } from 'react'
 import { CABINET } from '../data'
 import { linkProps } from '../router'
-
-const KEY = 'delikan-carte-ok'
-
-const accepted = () => {
-  try {
-    return localStorage.getItem(KEY) === '1'
-  } catch {
-    return false
-  }
-}
+import { readConsent, saveConsent, useConsent } from '../v2/consent'
 
 // Carte Google Maps chargée uniquement après accord du visiteur (recommandation CNIL sur les contenus tiers) :
-// tant qu'il n'a pas cliqué, aucune requête ne part vers Google et aucun traceur n'est déposé.
+// tant qu'il n'a pas accepté (ici ou dans la bannière cookies), aucune requête ne part vers Google.
 export default function MapConsent() {
-  const [ok, setOk] = useState(accepted)
-
-  const accept = () => {
-    try {
-      localStorage.setItem(KEY, '1')
-    } catch {
-      /* stockage indisponible : la carte s'affiche pour cette visite seulement */
-    }
-    setOk(true)
-  }
+  const consent = useConsent()
+  const ok = Boolean(consent?.maps)
+  const accept = () => saveConsent({ ...(readConsent() || {}), maps: true })
 
   if (ok) {
     return (

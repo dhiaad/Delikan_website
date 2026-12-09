@@ -1,0 +1,194 @@
+/* Film « de la racine à la dent » (page Implantologie) ------------------------------------------------ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.film {
+  padding: clamp(90px, 10vw, 140px) 0 clamp(80px, 9vw, 130px);
+  color: var(--fg);
+}
+.film__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(48px, 7vw, 120px);
+  align-items: center;
+}
+.film__text .h2 {
+  margin-bottom: 26px;
+}
+.film__lead {
+  max-width: 34em;
+  margin: 0 0 34px;
+  color: var(--fg-soft);
+}
+
+.film__parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 36em;
+}
+.film__parts li {
+  display: grid;
+  grid-template-columns: 3ch 1fr;
+  gap: 18px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.film__parts li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.film__n {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--gold);
+}
+.film__parts strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--sans);
+  font-weight: 600;
+}
+.film__parts p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--fg-soft);
+}
+
+/* Écran vertical cerclé d'un filet doré, comme un cadre de vitrine. */
+.film__media {
+  margin: 0;
+  justify-self: end;
+}
+.film__frame {
+  position: relative;
+  height: min(78vh, 760px);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #0a0807;
+  box-shadow:
+    0 0 0 1px rgba(191, 159, 108, 0.38),
+    0 0 0 9px rgba(10, 8, 7, 0.55),
+    0 0 0 10px rgba(191, 159, 108, 0.16),
+    0 40px 90px -30px rgba(0, 0, 0, 0.7);
+}
+.film__frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.film__progress {
+  position: absolute;
+  left: 18px;
+  right: 74px;
+  bottom: 31px;
+  height: 1px;
+  background: rgba(243, 237, 228, 0.16);
+}
+.film__progress span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.film__toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(191, 159, 108, 0.55);
+  border-radius: 50%;
+  background: rgba(20, 16, 13, 0.55);
+  backdrop-filter: blur(6px);
+  color: var(--white);
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+.film__toggle:hover {
+  background: rgba(191, 159, 108, 0.25);
+  border-color: var(--gold);
+}
+.film__toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+/* Icône : triangle (lecture), deux barres (pause), flèche circulaire (revoir). */
+.film__icon {
+  position: relative;
+  width: 12px;
+  height: 12px;
+}
+.film__toggle.is-idle .film__icon,
+.film__toggle.is-paused .film__icon {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent currentColor;
+}
+.film__toggle.is-playing .film__icon {
+  border-left: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+  width: 10px;
+}
+.film__toggle.is-ended .film__icon {
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  transform: rotate(-30deg);
+}
+.film__toggle.is-ended .film__icon::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: -1px;
+  border-style: solid;
+  border-width: 3px 0 3px 5px;
+  border-color: transparent transparent transparent currentColor;
+  transform: rotate(-20deg);
+}
+
+.film__media figcaption {
+  margin-top: 26px;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--fg-soft);
+  text-align: center;
+}
+
+@media (max-width: 899px) {
+  .film__grid {
+    grid-template-columns: 1fr;
+  }
+  .film__media {
+    justify-self: center;
+    width: min(100%, 420px);
+  }
+  .film__frame {
+    height: auto;
+    width: 100%;
+  }
+}

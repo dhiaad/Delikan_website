@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
-import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useGSAP } from '@gsap/react'
 import { initSmoothScroll, scrollToId, scrollToTopNow } from './smoothScroll'
 import { PAGES } from './data'
 import { useRoute } from './router'
 import Intro from './components/Intro'
+import Depth from './components/Depth'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Marquee from './components/Marquee'
@@ -18,6 +17,7 @@ import Soins from './components/Soins'
 import Visite from './components/Visite'
 import Docteur from './components/Docteur'
 import Focus from './components/Focus'
+import Film from './components/Film'
 import Engagements from './components/Engagements'
 import Faq from './components/Faq'
 import Etapes from './components/Etapes'
@@ -34,6 +34,7 @@ const SECTION_COMPONENTS = {
   engagements: Engagements,
   etapes: Etapes,
   soins: Soins,
+  film: Film,
   implants: Focus,
   docteur: Docteur,
   infos: Infos,
@@ -77,25 +78,6 @@ export default function App() {
     }
   }, [page.id, route.section])
 
-  // Le fond de page glisse vers le brun profond en entrant dans les sections sombres.
-  useGSAP(
-    () => {
-      const html = document.documentElement
-      html.classList.remove('is-dark')
-      gsap.utils.toArray('[data-theme="dark"]').forEach((el) => {
-        // Une section épinglée est enveloppée par GSAP : on suit l'enveloppe pour couvrir toute la durée.
-        const wrap = el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el
-        ScrollTrigger.create({
-          trigger: wrap,
-          start: 'top 55%',
-          end: 'bottom 45%',
-          onToggle: (self) => html.classList.toggle('is-dark', self.isActive),
-        })
-      })
-    },
-    { dependencies: [page.id], revertOnUpdate: true },
-  )
-
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation} strict>
@@ -109,6 +91,7 @@ export default function App() {
         >
           Aller au contenu
         </a>
+        <Depth />
         <Intro onReveal={onReveal} />
         <Nav page={page} />
         <main key={page.id} id="contenu" tabIndex={-1} className="page">

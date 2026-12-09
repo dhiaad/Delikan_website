@@ -10,7 +10,8 @@ import { Seal } from './Logo'
 import { MQ } from '../smoothScroll'
 import { linkProps } from '../router'
 
-// Premier écran, sur fond noir : le cœur de pratique, le praticien, et tout pour prendre rendez-vous.
+// Premier écran, clair comme le cabinet : le cœur de pratique, le praticien en consultation, et tout pour
+// prendre rendez-vous.
 export default function Hero({ ready }) {
   const root = useRef(null)
   const tl = useRef(null)
@@ -30,7 +31,7 @@ export default function Hero({ ready }) {
           .from(title.lines, { yPercent: 110, duration: 1.3, stagger: 0.1 }, 0.1)
           .from('.hero__lead, .hero__ctas, .hero__proofs > *', { y: 24, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.45)
           .from('.hero__visual', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' }, 0.2)
-          .from('.hero__badge', { scale: 0.6, opacity: 0, rotate: -40, duration: 1.4 }, 0.9)
+          .from('.hero__card', { y: 30, opacity: 0, duration: 1.2 }, 0.95)
           .from('.hero__bar > *', { y: 20, opacity: 0, duration: 1, stagger: 0.06 }, 0.8)
         if (ready) tl.current.play()
 
@@ -56,7 +57,7 @@ export default function Hero({ ready }) {
   }, [ready])
 
   return (
-    <section className="hero" id="top" ref={root} data-theme="dark">
+    <section className="hero" id="top" ref={root}>
       <div className="hero__watermark" aria-hidden>
         <Seal disc={false} />
       </div>
@@ -101,11 +102,22 @@ export default function Hero({ ready }) {
         <div className="hero__visual-wrap">
           <div className="hero__visual">
             <div className="hero__visual-inner">
-              <Picture name="hero" alt="Le Dr Delikan en consultation" eager sizes="(min-width: 900px) 45vw, 100vw" />
+              <Picture
+                name="hero"
+                alt="Le Dr Delikan explique une radiographie panoramique à un patient"
+                eager
+                sizes="(min-width: 900px) 55vw, 100vw"
+              />
             </div>
           </div>
-          <div className="hero__badge" aria-hidden>
-            <Seal />
+          <div className="hero__card">
+            <span className="hero__card-seal" aria-hidden>
+              <Seal />
+            </span>
+            <span>
+              <strong>{CABINET.doctor}</strong>
+              <small>Chirurgien-dentiste · implantologie</small>
+            </span>
           </div>
         </div>
       </div>
