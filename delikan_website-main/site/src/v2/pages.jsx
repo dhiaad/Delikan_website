@@ -2,28 +2,24 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   CABINET,
   DOCTOR,
-  ENGAGEMENTS,
-  ETAPES,
   FAQ,
   FOCUS,
   FORMATIONS,
   HOURS,
   QUALIFS,
   SOINS,
-  GALERIE,
 } from '../data'
 import { linkProps, navigate } from '../router'
-import { scrollToId } from '../smoothScroll'
 import Picture from '../components/Picture'
 import MapConsent from '../components/MapConsent'
+import ContactForm from './ContactForm'
+import ImplantIntro from './ImplantIntro'
 import { Mentions, Confidentialite, Cgu } from '../components/Legal'
 import { BookBtn, Btn, Split, Tag } from './ui'
 import { Faq, Journey, Quotes } from './scenes'
 import { Space } from './media'
 
-// La dentition 3D (Three.js) n'est chargée que sur la page du cabinet, et seulement quand sa section approche :
-// le premier écran s'affiche sans attendre ce module plus lourd.
-const Denture3D = lazy(() => import('./Denture3D'))
+// Le modèle 3D de l'implant n'est chargé que quand sa section approche : le premier écran s'affiche sans attendre.
 const Implant3D = lazy(() => import('./Implant3D'))
 function WhenNear({ children }) {
   const ref = useRef(null)
@@ -63,131 +59,11 @@ export function PageHead({ page, children }) {
   )
 }
 
-// Sommaire de la page, en lignes mono cliquables.
-function Toc({ items }) {
-  return (
-    <nav className="toc2" aria-label="Sur cette page" data-reveal>
-      {items.map(([id, label], i) => (
-        <a
-          key={id}
-          href={`#${id}`}
-          onClick={(e) => {
-            e.preventDefault()
-            scrollToId(id)
-          }}
-        >
-          <span>{String(i + 1).padStart(2, '0')}</span>
-          {label}
-          <i aria-hidden>↓</i>
-        </a>
-      ))}
-    </nav>
-  )
-}
-
-/* ------------------------------------------------------------------------------------------------ */
-
-export function Cabinet({ page }) {
-  return (
-    <>
-      {/* Galerie : on entre directement dans le cabinet, une grande photo par pièce, le texte une fois à droite, une fois à gauche. */}
-      <section className="galerie" id="top">
-        <h1 className="sr-only">
-          {page.title} {page.em}
-        </h1>
-        {GALERIE.map((g, i) => {
-          const n = String(i + 1).padStart(2, '0')
-          return (
-            <article key={g.img} className={`galerie__item ${i % 2 ? 'galerie__item--flip' : ''}`}>
-              {/* L'œuvre principale : cadre noir et passe-partout blanc. */}
-              <figure className="galerie__frame galerie__frame--main" data-reveal>
-                <div className="galerie__mat" data-frame>
-                  <Picture name={g.img} alt={g.alt} eager={i === 0} sizes="(min-width: 900px) 40vw, 90vw" />
-                </div>
-              </figure>
-              <div className="galerie__side">
-                {/* La seconde photo de la pièce, plus petite, dans un cadre en chêne. */}
-                {g.img2 && (
-                  <figure className="galerie__frame galerie__frame--oak" data-reveal data-delay="0.15">
-                    <div className="galerie__mat" data-frame>
-                      <Picture name={g.img2} alt={g.alt2} sizes="(min-width: 900px) 22vw, 60vw" />
-                    </div>
-                  </figure>
-                )}
-                {/* Cartel d'exposition : petite plaque accrochée à côté des œuvres. */}
-                <div className="galerie__cartel" data-reveal data-delay="0.25">
-                  <span className="galerie__num" aria-hidden>
-                    {n}
-                  </span>
-                  <div className="galerie__label">
-                    <p className="galerie__meta">
-                      N° {n} / {String(GALERIE.length).padStart(2, '0')} <span>—</span> {g.kind}
-                    </p>
-                    <h2 className="galerie__title">{g.title}</h2>
-                    <p className="galerie__desc">{g.text}</p>
-                    <p className="galerie__place">Cabinet Delikan, Saint-Estève</p>
-                  </div>
-                </div>
-              </div>
-            </article>
-          )
-        })}
-      </section>
-
-      <section className="engage" id="engagements" data-tone="dark">
-        <Split
-          aside={
-            <div className="engage__aside">
-              <Tag dot>Nos engagements</Tag>
-              <div className="engage__arch">
-                <WhenNear>
-                  <Suspense fallback={null}>
-                    <Denture3D />
-                  </Suspense>
-                </WhenNear>
-              </div>
-            </div>
-          }
-        >
-          <h2 className="display display--m" data-lines>
-            La confiance, <em>dans chaque détail.</em>
-          </h2>
-          <ol className="rows">
-            {ENGAGEMENTS.map((e, i) => (
-              <li key={e.title} data-reveal>
-                <span className="rows__n">{String(i + 1).padStart(2, '0')}</span>
-                <strong>{e.title}</strong>
-                <p>{e.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Split>
-      </section>
-
-      <section className="steps" id="etapes">
-        <Split aside={<Tag dot>Votre première visite</Tag>}>
-          <h2 className="display display--m" data-lines>
-            Trois étapes, <em>sans surprise.</em>
-          </h2>
-          <ol className="steps__list">
-            {ETAPES.map((e, i) => (
-              <li key={e.n} data-reveal data-delay={i * 0.08}>
-                <span className="steps__n">{e.n}</span>
-                <strong>{e.title}</strong>
-                <p>{e.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Split>
-      </section>
-    </>
-  )
-}
-
 /* ------------------------------------------------------------------------------------------------ */
 
 export function Soins({ page }) {
-  const [open, setOpen] = useState(0)
+  // Tous les soins fermés à l'arrivée : on voit d'abord la liste entière ; un clic ouvre le détail.
+  const [open, setOpen] = useState(-1)
   return (
     <>
       {/* Pas de grand titre : l'explication à gauche reste fixe pendant qu'on fait défiler la liste des soins. */}
@@ -202,7 +78,10 @@ export function Soins({ page }) {
                 <a {...linkProps('accueil')}>Accueil</a> / {page.label}
               </Tag>
               <p>{page.lead}</p>
-              <BookBtn />
+              {/* Même bouton doré que le rendez-vous, mais vers la page dédiée aux implants. */}
+              <Btn variant="gold" {...linkProps('implantologie')}>
+                En savoir plus
+              </Btn>
               <Tag dot>{SOINS.length} domaines de soin</Tag>
             </div>
           }
@@ -252,6 +131,7 @@ export function Implantologie({ page }) {
   const [part, setPart] = useState(-1) // pièce mise en avant dans le modèle 3D, au survol de sa description
   return (
     <>
+      <ImplantIntro />
       {/* Pas d'en-tête : la page commence directement par l'implant en trois pièces. */}
       <section className="film-sec film-sec--first" id="film" data-tone="dark">
         <h1 className="sr-only" id="top">
@@ -309,8 +189,11 @@ export function Implantologie({ page }) {
           Le traitement
         </h2>
         <Journey steps={FOCUS.etapes} />
+        {/* Fin du parcours : on invite à poser une question (formulaire de contact, objet « Question » déjà choisi). */}
         <div className="parcours__cta" data-reveal>
-          <BookBtn variant="light" />
+          <Btn variant="gold" {...linkProps('contact', 'question')}>
+            J'ai une question
+          </Btn>
         </div>
       </section>
     </>
@@ -406,7 +289,7 @@ export function Contact({ page }) {
   return (
     <>
       <PageHead page={page}>
-        <Toc items={[['infos', 'Nous trouver'], ['faq', 'Questions fréquentes']]} />
+        <ContactForm />
       </PageHead>
 
       <section className="contact2" id="infos">

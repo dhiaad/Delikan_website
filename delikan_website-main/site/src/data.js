@@ -19,6 +19,8 @@ export const CABINET = {
   phone: '04 48 22 14 24',
   phoneHref: 'tel:+33448221424',
   doctolib: 'https://www.doctolib.fr/dentiste/saint-esteve/ibrahim-delikan',
+  // Lien de l'agent WhatsApp du cabinet (https://wa.me/…). Vide tant qu'il n'est pas branché.
+  whatsapp: '',
   maps: 'https://www.google.com/maps/place/Dr.+Delikan+Ibrahim+-+Chirurgien+Dentiste/@42.7161408,2.8527608,17z',
   mapsEmbed: 'https://www.google.com/maps?q=42.7161369,2.8553357&z=16&output=embed',
 }
@@ -224,6 +226,23 @@ export const PHOTOS = {
     format: 'Vertical 4:5',
     brief: 'La salle d’attente vide et lumineuse, prise depuis un angle de la pièce pour montrer l’espace.',
     tips: ['Coussins et magazines bien rangés', 'Lumière du jour'],
+  },
+  // Photos provisoires de la page Cabinet : photos libres de droit (Unsplash) en attendant celles du cabinet.
+  // Stérilisation : Ozkan Guner. Devis : Harold Hisona. Licence Unsplash (gratuite, sans mention obligatoire).
+  // Pour les remplacer : déposer la vraie photo sous le même nom dans public/media et relancer l'optimisation.
+  sterilisation: {
+    ready: true,
+    title: 'La stérilisation',
+    format: 'Vertical 4:5',
+    brief: 'Les instruments emballés en sachets, à la sortie de l’autoclave, sur le plan de travail de la salle de stérilisation.',
+    tips: ['Lumière du jour', 'Plan de travail dégagé'],
+  },
+  devis: {
+    ready: true,
+    title: 'Le devis expliqué',
+    format: 'Vertical 4:5',
+    brief: 'Le Dr Delikan montre un devis ou une radio à un patient vu de dos, au bureau de consultation.',
+    tips: ['Patient sans visage reconnaissable', 'Document non lisible'],
   },
   controle: {
     ready: true,
@@ -447,22 +466,27 @@ export const FOCUS = {
 export const ENGAGEMENTS = [
   {
     title: 'Hygiène et stérilisation',
+    img: 'sterilisation',
     text: 'Stérilisation et traçabilité des instruments selon les règles en vigueur, avec le même protocole pour chaque patient.',
   },
   {
     title: 'Équipement sur place',
+    img: 'soins-2-b',
     text: 'Radio 3D et caméra d’empreinte numérique au cabinet : l’imagerie est faite sur place, et les empreintes se prennent sans pâte.',
   },
   {
     title: 'Des devis clairs',
+    img: 'devis',
     text: 'Cabinet conventionné : un devis détaillé est remis avant tout traitement prothétique ou implantaire, avec la part remboursée.',
   },
   {
     title: 'Le temps d’expliquer',
+    img: 'hero',
     text: 'Vous savez ce qui est fait, pourquoi, et quelles sont les alternatives. Aucune décision n’est prise à votre place.',
   },
   {
     title: 'Un suivi sur le long terme',
+    img: 'controle',
     text: 'Le traitement ne s’arrête pas à la pose : contrôles réguliers, maintenance des implants et des gencives, pour des résultats qui durent.',
   },
 ]
@@ -521,13 +545,6 @@ export const VISITE = [
 // Textes factuels, sans superlatif (règles de communication de l'Ordre).
 export const GALERIE = [
   {
-    img: 'soins-2-b',
-    kind: 'Équipement',
-    alt: 'La caméra d’empreinte numérique sur son poste, à côté du fauteuil de la salle de soins',
-    title: 'La caméra d’empreinte',
-    text: 'Plus de pâte à empreinte : une petite caméra enregistre vos dents en 3D en quelques minutes. L’empreinte numérique est plus confortable et sert directement à concevoir vos couronnes et vos prothèses.',
-  },
-  {
     img: 'entree',
     img2: 'entree-b',
     alt2: 'Le portail du cabinet et la porte d’entrée, au fond de la cour arborée',
@@ -579,7 +596,82 @@ export const GALERIE = [
     title: 'La radio 3D',
     text: 'Une imagerie en trois dimensions sur place, pour un diagnostic précis.',
   },
+  {
+    img: 'soins-2-b',
+    kind: 'Équipement',
+    alt: 'La caméra d’empreinte numérique sur son poste, à côté du fauteuil de la salle de soins',
+    title: 'La caméra d’empreinte',
+    text: 'Plus de pâte à empreinte : une petite caméra enregistre vos dents en 3D en quelques minutes. L’empreinte numérique est plus confortable et sert directement à concevoir vos couronnes et vos prothèses.',
+  },
 ]
+
+// Page « Le cabinet » (v2/CabinetPage.jsx) : une galerie d'art du cabinet, presque sans texte.
+// Chaque œuvre : sa photo, le titre et la phrase de son cartel, le texte alternatif, et sa taille sur le mur
+// (l : grande et centrée, m : à gauche, s : à droite, duo : une grande photo et une seconde plus petite à côté).
+export const CABINET_PAGE = {
+  title: 'Le cabinet',
+  sub: 'Une visite en images.',
+  oeuvres: [
+    {
+      img: 'entree-b',
+      title: 'Aperçu de l’extérieur',
+      text: 'Le cabinet, au calme, au fond d’une cour arborée.',
+      alt: 'Le portail du cabinet et la porte d’entrée, au fond de la cour arborée',
+      size: 'l',
+    },
+    {
+      img: 'accueil-b',
+      title: 'Bienvenue',
+      text: 'Un couloir lumineux qui mène à toutes les salles.',
+      alt: 'L’entrée du cabinet, un couloir lumineux qui mène aux salles',
+      size: 'm',
+    },
+    {
+      img: 'accueil',
+      title: 'L’accueil',
+      text: 'Notre secrétaire vous reçoit et répond à vos questions.',
+      alt: 'La secrétaire du cabinet à l’accueil, au téléphone',
+      size: 's',
+    },
+    {
+      img: 'attente',
+      title: 'Un espace chaleureux',
+      text: 'La salle d’attente, pour patienter au calme.',
+      alt: 'La salle d’attente lumineuse, avec ses fauteuils et sa table basse',
+      size: 'duo',
+      img2: 'attente-b',
+      alt2: 'Fauteuils en velours et grande fougère dans la salle d’attente',
+    },
+    {
+      img: 'soins-2',
+      title: 'Le cabinet 1',
+      text: 'La salle de soins, avec sa caméra d’empreinte numérique.',
+      alt: 'La première salle de soins : fauteuil dentaire, poste de travail et écran',
+      size: 'duo',
+      img2: 'soins-2-b',
+      alt2: 'La caméra d’empreinte numérique sur son poste, à côté du fauteuil',
+    },
+    {
+      img: 'soins-1',
+      title: 'Le cabinet 2',
+      text: 'Une seconde salle, claire et calme, pour vos soins.',
+      alt: 'La seconde salle de soins : fauteuil dentaire gris, bureau et meubles blancs, sous une fenêtre',
+      size: 'duo',
+      img2: 'soins-1-b',
+      alt2: 'Le fauteuil gris de la seconde salle de soins, la radio murale et la fenêtre sur les arbres',
+    },
+    {
+      img: 'radio',
+      title: 'La radio 3D',
+      text: 'L’imagerie en trois dimensions, faite sur place.',
+      alt: 'L’appareil de radiographie 3D du cabinet, avec une radio panoramique à l’écran',
+      size: 'duo',
+      img2: 'radio-b',
+      alt2: 'Le Dr Delikan lance une radio depuis l’extérieur de la salle de radiologie',
+    },
+  ],
+  fin: ['Venez le', 'découvrir.'],
+}
 
 export const ETAPES = [
   { n: '01', title: 'Prenez rendez-vous', text: 'En ligne sur Doctolib, à toute heure, ou par téléphone auprès du secrétariat.' },

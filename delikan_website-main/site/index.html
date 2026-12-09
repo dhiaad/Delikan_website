@@ -11,13 +11,24 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <!-- Photo d'accueil chargée en priorité (plus grand élément du premier écran). -->
+    <!-- Photo d'accueil chargée en priorité (plus grand élément du premier écran) : version paysage sur
+         ordinateur, version verticale sur téléphone et tablette. -->
     <link
       rel="preload"
       as="image"
       type="image/avif"
+      media="(min-width: 900px)"
       imagesrcset="/media/opt/hero-800.avif 800w, /media/opt/hero-1600.avif 1600w"
-      imagesizes="(min-width: 900px) 75vw, 100vw"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      media="(max-width: 899px)"
+      imagesrcset="/media/opt/hero-mobile-800.avif 800w, /media/opt/hero-mobile-1600.avif 1600w"
+      imagesizes="100vw"
       fetchpriority="high"
     />
     <title>Dr Ibrahim Delikan · Chirurgien-dentiste à Saint-Estève</title>

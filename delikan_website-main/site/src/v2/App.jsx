@@ -6,9 +6,11 @@ import { useRoute } from '../router'
 import Nav from './Nav'
 import Footer from './Footer'
 import Home from './Home'
-import { Cabinet, Contact, Docteur, Implantologie, Legal, NotFound, Soins } from './pages'
+import Cabinet from './CabinetPage'
+import { Contact, Docteur, Implantologie, Legal, NotFound, Soins } from './pages'
 import { useReveals } from './motion'
 import CookieBanner from './CookieBanner'
+import QuickContact from './QuickContact'
 import { useConsent } from './consent'
 import { startAnalytics, trackPage } from './analytics'
 
@@ -143,6 +145,7 @@ export default function App() {
       <div ref={main}>
         <Footer />
       </div>
+      <QuickContact />
       <CookieBanner />
     </>
   )

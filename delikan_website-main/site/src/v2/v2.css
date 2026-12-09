@@ -11,6 +11,7 @@
   --paper: #f2f0ea;
   --ink: #0f0e0c;
   --ink-2: #1c1a17;
+  --cacao: #241f1b; /* brun chaud des fonds sombres de la page Cabinet */
   --mute: #6b665e; /* 4,6:1 sur la pierre */
   --mute-2: #b5b0a6;
   --gold: #bf9f6c;
@@ -260,6 +261,24 @@ cite {
   color: var(--stone);
   background: linear-gradient(to bottom, rgba(15, 14, 12, 0.85), rgba(15, 14, 12, 0));
 }
+/* Ordinateur : barre pleine, d'une seule couleur, séparée de la page par un filet net. */
+@media (min-width: 900px) {
+  .bar {
+    background: var(--stone);
+    border-bottom: 1px solid var(--line);
+  }
+  /* Taupe clair en verre dépoli : teinte unie translucide, photo floutée dessous, reflet clair en haut
+     et filet net en bas. Teinte assez dense pour que le texte blanc reste lisible. */
+  .bar--dark {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0)), rgba(122, 114, 104, 0.78);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border-bottom-color: rgba(255, 255, 255, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    /* Léger relief sous le texte blanc pour garder une bonne lecture sur la teinte claire. */
+    text-shadow: 0 1px 2px rgba(15, 14, 12, 0.35);
+  }
+}
 .bar__brand {
   display: inline-flex;
   align-items: center;
@@ -388,8 +407,12 @@ cite {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to top, rgba(15, 14, 12, 0.7) 0%, rgba(15, 14, 12, 0.45) 45%, rgba(15, 14, 12, 0.35) 75%, rgba(15, 14, 12, 0.55) 100%),
-    linear-gradient(to right, rgba(15, 14, 12, 0.45) 0%, rgba(15, 14, 12, 0) 45%);
+    /* Le bas de la photo se fond dans le brun sombre où commence la section des infos : pas de coupure nette. */
+    linear-gradient(to bottom, rgba(34, 31, 28, 0) 72%, rgba(34, 31, 28, 0.75) 90%, #221f1c 100%),
+    /* Voile seulement sous le texte (bas de l'écran) : le haut de la photo reste lumineux, comme sur mobile. */
+    linear-gradient(to top, rgba(15, 14, 12, 0.72) 0%, rgba(15, 14, 12, 0.5) 22%, rgba(15, 14, 12, 0.12) 48%, rgba(15, 14, 12, 0) 62%),
+    radial-gradient(70% 55% at 0% 100%, rgba(15, 14, 12, 0.45), rgba(15, 14, 12, 0)),
+    radial-gradient(55% 50% at 85% 95%, rgba(15, 14, 12, 0.45), rgba(15, 14, 12, 0));
 }
 .hero2__intro {
   margin: 0;
@@ -447,7 +470,10 @@ cite {
   object-fit: cover;
 }
 .hero2__parallax img {
-  object-position: 60% 45%;
+  /* Photo prolongée vers le haut : têtes entières, un peu de mur dégagé sous la barre. */
+  object-position: 55% 45%;
+  /* Un peu plus de lumière, pour retrouver la clarté de la version mobile. */
+  filter: brightness(1.07) contrast(1.03);
 }
 .chip {
   display: flex;
@@ -524,6 +550,334 @@ cite {
   color: var(--gold-deep);
 }
 
+/* Infos pratiques (accueil) : quatre cartes, adresse, horaires, rendez-vous, WhatsApp.
+   Le fond prolonge le bas de la photo d'accueil (sombre) et s'éclaircit jusqu'à la pierre ;
+   le passage se termine sous les cartes. */
+.infos3 {
+  --card: 290px;
+  padding: 36px var(--g) clamp(72px, 8vw, 120px);
+  /* Passage long et progressif (plusieurs étapes pour éviter les bandes) : il finit sous les cartes. */
+  background: linear-gradient(
+    180deg,
+    #221f1c 0px,
+    #2b2824 calc(var(--card) * 0.25),
+    #46423c calc(var(--card) * 0.5),
+    #77726a calc(var(--card) * 0.75),
+    #b3aea5 calc(var(--card) * 1),
+    var(--stone) calc(36px + var(--card) + 80px)
+  );
+}
+.infos3__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.infos3__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: var(--card);
+  padding: clamp(20px, 1.8vw, 28px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 18px 40px -24px rgba(15, 14, 12, 0.45);
+}
+.infos3__big {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-weight: 650;
+  font-size: clamp(1.5rem, 2.1vw, 2.15rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: inherit;
+  text-decoration: none;
+}
+.infos3__big span {
+  font-weight: 500;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+  color: var(--mute);
+}
+.infos3__note {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--mute);
+}
+.infos3__card > .infos3__note:last-child {
+  margin-top: auto;
+}
+.infos3__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 560;
+  font-size: 0.95rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s;
+}
+.infos3__pill:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+/* Statut ouvert / fermé : une pastille .infos3__badge, avec un point de couleur. */
+.infos3__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.infos3__status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mute-2);
+}
+.infos3__status.is-open {
+  color: #2f6b3a;
+  border-color: rgba(63, 154, 78, 0.35);
+}
+.infos3__status.is-open i {
+  background: #3f9a4e;
+  box-shadow: 0 0 0 4px rgba(63, 154, 78, 0.18);
+}
+.infos3__card:has(.is-open) {
+  z-index: 6;
+}
+.infos3__menu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+/* La semaine s'ouvre par-dessus la page, sous le bouton, sans agrandir la carte. */
+.infos3__hours {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: calc(100% + 8px);
+  width: min(320px, 100%);
+  min-width: 260px;
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px 16px;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 24px 50px -20px rgba(15, 14, 12, 0.4);
+  animation: infos3-drop 0.3s var(--ease);
+}
+.infos3__hours[hidden] {
+  display: none;
+}
+@keyframes infos3-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.infos3__hours li {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.infos3__hours li:last-child {
+  border-bottom: 0;
+}
+.infos3__hours .is-today {
+  color: var(--gold-deep);
+  font-weight: 650;
+}
+/* Adresse + bouton de copie gris. */
+.infos3__addr {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.infos3__copy {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  margin-top: 2px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--stone-2);
+  color: var(--mute);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.infos3__copy:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.infos3__copy svg {
+  width: 17px;
+  height: 17px;
+}
+.infos3__copied {
+  font: 500 0.7rem var(--mono);
+  text-transform: uppercase;
+}
+/* Trois ronds côte à côte, un par application d'itinéraire. */
+.infos3__gps {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.infos3__gps a {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.infos3__round {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 18px -12px rgba(15, 14, 12, 0.5);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
+}
+.infos3__round svg {
+  width: 32px;
+  height: 32px;
+}
+.infos3__gps a:hover .infos3__round {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 22px -12px rgba(15, 14, 12, 0.55);
+}
+.infos3__gps-name {
+  font-size: 0.8rem;
+  font-weight: 520;
+  color: var(--mute);
+}
+/* « Voir plus » : bouton carré façon page d'agenda (bandeau sombre en haut). */
+.infos3__agenda {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 12px;
+  border: 1px solid var(--ink);
+  border-top-width: 5px;
+  border-radius: 6px;
+  background: #fff;
+  font: 560 0.95rem var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.infos3__agenda svg {
+  width: 20px;
+  height: 20px;
+}
+.infos3__agenda:hover,
+.infos3__menu.is-open .infos3__agenda {
+  background: var(--ink);
+  color: var(--paper);
+}
+/* Cartes Doctolib et WhatsApp : même gabarit, logo en haut. */
+.infos3__app {
+  cursor: pointer;
+}
+/* Nom de l'application suivi de son logo, petit et discret. */
+.infos3__big .infos3__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.infos3__logo {
+  width: 22px;
+  height: 22px;
+  opacity: 0.85;
+}
+.infos3__logo--wa {
+  color: #25d366;
+}
+.infos3__badge {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 500 0.72rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+.infos3__note strong {
+  color: var(--ink);
+}
+.infos3__pill--doc {
+  background: #107aca;
+  border-color: #107aca;
+  color: #fff;
+}
+.infos3__app:hover .infos3__pill--doc {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.infos3__pill--wa {
+  background: #25d366;
+  border-color: #25d366;
+  color: var(--ink);
+}
+.infos3__app:hover .infos3__pill--wa {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.infos3__send {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 1100px) {
+  .infos3__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .infos3 {
+    --card: 270px;
+  }
+}
+@media (max-width: 640px) {
+  .infos3__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.infos3__chev {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 /* Manifeste. */
 .statement {
   padding: var(--sec) 0;
@@ -1076,6 +1430,284 @@ cite {
   max-width: 13ch;
 }
 
+/* Formulaire de contact, sur le modèle des réglages iOS : blocs blancs arrondis, lignes de 44 px séparées
+   par un filet décalé, commande segmentée pour l'objet, interrupteur vert pour l'accord. Police système
+   (San Francisco sur les appareils Apple) pour retrouver le rendu natif. */
+/* Arrivée par /contact#question : le formulaire s'arrête sous la barre du haut, pas dessous. */
+#question {
+  scroll-margin-top: 96px;
+}
+.cform {
+  --sys: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  --fill: rgba(118, 118, 128, 0.12);
+  --sep: rgba(60, 60, 67, 0.18);
+  --sec-label: rgba(60, 60, 67, 0.6);
+  --red: #d70015;
+  display: grid;
+  max-width: 560px;
+  margin-top: clamp(40px, 5vw, 72px);
+  font-family: var(--sys);
+  letter-spacing: -0.01em;
+}
+.cform__title {
+  margin: 0 0 18px;
+  font: 700 1.6rem/1.15 var(--sys);
+  letter-spacing: -0.02em;
+}
+.cform__group {
+  overflow: hidden;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 14, 12, 0.06);
+}
+.cform__group.is-error {
+  box-shadow: 0 0 0 1.5px var(--red);
+}
+.cform__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 16px;
+  cursor: text;
+}
+/* Filet entre deux lignes, décalé à gauche comme sur iOS. */
+.cform__row + .cform__row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 0.5px;
+  background: var(--sep);
+}
+.cform__label {
+  flex: none;
+  width: 92px;
+  font-size: 1.0625rem;
+}
+.cform__label--wide {
+  flex: 1;
+  width: auto;
+  padding: 11px 0;
+  line-height: 1.3;
+}
+.cform__row.is-error .cform__label {
+  color: var(--red);
+}
+.cform__input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  font: 400 1.0625rem var(--sys);
+  color: var(--ink);
+  outline: none;
+}
+.cform__input::placeholder {
+  color: rgba(60, 60, 67, 0.32);
+}
+.cform__area {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  resize: vertical;
+  line-height: 1.4;
+}
+/* Focus clavier : contour visible sur le bloc entier. */
+.cform__group:focus-within {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+/* Légende au-dessus d'un bloc et note en dessous, en petit gris, comme dans les réglages. */
+.cform__caption {
+  margin: 26px 16px 7px;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--sec-label);
+}
+.cform__foot,
+.cform__error {
+  margin: 7px 16px 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--sec-label);
+}
+.cform__foot a {
+  color: var(--gold-deep);
+}
+.cform__error {
+  color: var(--red);
+}
+.cform__error a {
+  color: inherit;
+}
+.cform__group + .cform__group,
+.cform__foot + .cform__group,
+.cform__error + .cform__group {
+  margin-top: 26px;
+}
+/* Commande segmentée. */
+.cform__segment {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--fill);
+}
+.cform__segment label {
+  position: relative;
+  padding: 7px 8px;
+  border-radius: 7px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.cform__segment label.is-on {
+  background: #fff;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
+}
+.cform__segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.cform__segment label:has(:focus-visible) {
+  outline: 2px solid var(--gold);
+}
+/* Interrupteur iOS (51 × 31). */
+.cform__row--switch {
+  cursor: pointer;
+}
+.cform__switch {
+  flex: none;
+  appearance: none;
+  position: relative;
+  width: 51px;
+  height: 31px;
+  margin: 0;
+  border-radius: 999px;
+  background: rgba(120, 120, 128, 0.16);
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.cform__switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s var(--ease);
+}
+.cform__switch:checked {
+  background: #34c759;
+}
+.cform__switch:checked::after {
+  transform: translateX(20px);
+}
+.cform__switch:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+/* Bouton principal pleine largeur. */
+.cform__send {
+  display: grid;
+  place-items: center;
+  height: 50px;
+  margin-top: 28px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink);
+  font: 600 1.0625rem var(--sys);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.cform__send:hover {
+  opacity: 0.88;
+}
+.cform__send:active {
+  transform: scale(0.985);
+}
+.cform__send:disabled {
+  cursor: default;
+}
+.cform__send + .cform__error {
+  margin-top: 12px;
+}
+.cform__spin {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: cform-spin 0.8s linear infinite;
+}
+@keyframes cform-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.cform__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+/* Confirmation d'envoi. */
+.cform--done {
+  justify-items: center;
+  padding: 36px 24px;
+  background: #fff;
+  border-radius: 16px;
+  text-align: center;
+}
+.cform--done .cform__title {
+  margin: 14px 0 0;
+}
+.cform--done .cform__foot {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+}
+.cform__check {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #34c759;
+  color: #fff;
+}
+.cform__check svg {
+  width: 30px;
+  height: 30px;
+}
+.cform__link {
+  margin-top: 18px;
+  border: 0;
+  background: none;
+  font: 500 1rem var(--sys);
+  color: var(--gold-deep);
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .cform__label {
+    width: 84px;
+  }
+}
+
 .toc2 {
   display: grid;
   margin-top: clamp(40px, 5vw, 80px);
@@ -1461,6 +2093,8 @@ cite {
 }
 .soins2__list i {
   position: relative;
+  /* Toujours dans la dernière colonne, même quand la ligne n'a pas d'étiquette : les « + » restent alignés. */
+  grid-column: -2;
   align-self: center;
   width: 18px;
   height: 18px;
@@ -1854,9 +2488,6 @@ cite {
   }
   .hero2__title {
     margin-bottom: 0;
-  }
-  .hero2__parallax img {
-    object-position: 62% 40%;
   }
   .chip {
     background: var(--paper);
@@ -3222,4 +3853,518 @@ picture {
 [data-lines] > div {
   padding-bottom: 0.14em;
   margin-bottom: -0.14em;
+}
+
+/* Petit écran : une version verticale de la photo (même scène, pièce prolongée en haut et en bas) remplit
+   tout le premier écran, comme sur ordinateur. Titre, texte et boutons sont calés en bas, sur un voile
+   sombre, juste au-dessus de la barre de contact. */
+@media (max-width: 899px) {
+  .hero2 {
+    min-height: calc(100svh - 72px - env(safe-area-inset-bottom));
+    padding: 96px 0 28px;
+  }
+  /* Photo verticale : centrée (le cadrage de l'ordinateur, décalé à droite, ne sert pas ici). */
+  .hero2__parallax img {
+    object-position: 50% 50%;
+  }
+  .hero2__bg::after {
+    background:
+      linear-gradient(to top, #221f1c 0%, rgba(34, 31, 28, 0.78) 30%, rgba(15, 14, 12, 0.15) 58%, rgba(15, 14, 12, 0) 72%),
+      linear-gradient(to bottom, rgba(15, 14, 12, 0.5) 0%, rgba(15, 14, 12, 0) 16%);
+  }
+}
+
+/* Contact toujours disponible (QuickContact.jsx) : barre du bas sur téléphone et tablette, bouton rond
+   sur ordinateur, bulle d'invitation WhatsApp. Sous le menu plein écran et la fenêtre des cookies. */
+.qc-bar,
+.qc-fab {
+  --wa: #25d366;
+}
+.qc-bar {
+  display: none;
+}
+.qc-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--wa);
+  color: #fff;
+  box-shadow: 0 14px 30px -10px rgba(15, 14, 12, 0.55);
+  transition: transform 0.3s var(--ease);
+}
+.qc-fab svg {
+  width: 32px;
+  height: 32px;
+}
+.qc-fab:hover {
+  transform: scale(1.08);
+}
+/* Halo qui pulse doucement deux fois à l'arrivée pour attirer l'œil, puis s'arrête. */
+.qc-fab::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--wa);
+  animation: qc-pulse 1.8s var(--ease) 1.5s 2 both;
+}
+@keyframes qc-pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+/* Bulle d'invitation, au-dessus du bouton rond (ordinateur) ou de la barre (téléphone). */
+.qc-bulle {
+  position: fixed;
+  right: 24px;
+  bottom: 100px;
+  z-index: 61;
+  display: grid;
+  gap: 12px;
+  width: min(320px, calc(100vw - 32px));
+  padding: 18px 18px 16px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 50px -18px rgba(15, 14, 12, 0.45);
+  animation: qc-in 0.5s var(--ease) both;
+}
+@keyframes qc-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+.qc-bulle p {
+  margin: 0;
+  padding-right: 18px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.qc-bulle__close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--stone);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--mute);
+  cursor: pointer;
+}
+.qc-bulle__go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  border-radius: 12px;
+  background: #25d366;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.qc-bulle__go svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 899px) {
+  .qc-fab {
+    display: none;
+  }
+  /* Barre translucide façon iOS, collée en bas, au-dessus de la zone du geste d'accueil. */
+  .qc-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(242, 240, 234, 0.82);
+    backdrop-filter: saturate(1.6) blur(18px);
+    -webkit-backdrop-filter: saturate(1.6) blur(18px);
+    border-top: 1px solid var(--line);
+  }
+  .qc-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 52px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .qc-bar__wa {
+    background: var(--wa);
+  }
+  .qc-bar__wa svg {
+    width: 26px;
+    height: 26px;
+  }
+  .qc-bar__wa span {
+    display: grid;
+    line-height: 1.1;
+  }
+  .qc-bar__wa small {
+    font-size: 0.72rem;
+    font-weight: 500;
+    opacity: 0.8;
+  }
+  .qc-bar__rdv {
+    background: var(--gold);
+  }
+  /* La barre ne cache jamais le bas de la page. */
+  body {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  .qc-bulle {
+    right: 12px;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qc-fab::after,
+  .qc-bulle {
+    animation: none;
+  }
+}
+
+/* Ouverture de la page Implantologie (ImplantIntro.jsx) : les trois pièces s'assemblent, puis le rideau
+   se lève. Durées : vis 0–0,6 s, pilier 0,5–1 s, couronne 0,9–1,4 s, rideau 1,75–2,45 s. */
+.intro-imp {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  background: var(--ink);
+  cursor: pointer;
+  animation: intro-imp-up 0.7s var(--ease) 1.75s forwards;
+}
+.intro-imp__svg {
+  width: clamp(110px, 11vw, 170px);
+  overflow: visible;
+}
+.intro-imp__svg path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.intro-imp__svg g {
+  opacity: 0;
+}
+.intro-imp__screw {
+  animation: intro-imp-rise 0.6s var(--ease) 0s forwards;
+}
+.intro-imp__abut {
+  animation: intro-imp-drop 0.5s var(--ease) 0.5s forwards;
+}
+.intro-imp__crown {
+  animation: intro-imp-drop 0.55s var(--ease) 0.9s forwards;
+}
+.intro-imp__label {
+  margin: 0;
+  font: 500 0.78rem var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+  opacity: 0;
+  animation: intro-imp-fade 0.5s var(--ease) 1.1s forwards;
+}
+@keyframes intro-imp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-imp-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-imp-fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-imp-up {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+/* Message « WhatsApp bientôt disponible » (QuickContact.jsx) : pastille sombre en bas, au centre, au-dessus de
+   la barre de contact sur téléphone. */
+.qc-soon {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 66;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(440px, calc(100vw - 32px));
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--stone);
+  background: var(--ink);
+  box-shadow: 0 12px 32px rgba(15, 14, 12, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+}
+.qc-soon.is-on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+.qc-soon svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: #25d366;
+  fill: #25d366;
+}
+.qc-soon a {
+  color: inherit;
+  white-space: nowrap;
+}
+@media (max-width: 899px) {
+  /* Téléphone : toute la largeur (marges de 16 px), juste au-dessus de la barre du bas. */
+  .qc-soon {
+    left: 16px;
+    right: 16px;
+    max-width: none;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    transform: translateY(12px);
+  }
+  .qc-soon.is-on {
+    transform: none;
+  }
+}
+
+/* ================================================================================================== */
+/* Page « Le cabinet » (CabinetPage.jsx) : galerie d'art moderne. Mur clair couleur pierre, tirages sans cadre
+   éclairés par des spots chauds, cartels discrets. Les œuvres se suivent de haut en bas, en quinconce :
+   grande au centre, moyenne à gauche, petite à droite. */
+
+.expo {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(90px, 12vw, 180px);
+  padding: clamp(130px, 14vw, 200px) clamp(var(--g), 10vw, 180px) var(--sec);
+  overflow-x: clip; /* les halos des spots débordent sur les côtés */
+  color: var(--ink);
+  background: linear-gradient(to bottom, var(--paper), var(--stone) 600px);
+}
+.expo__intro {
+  display: grid;
+  justify-items: start;
+}
+.expo__title {
+  margin: 0;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: clamp(3.4rem, 8vw, 9rem);
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+.expo__title em {
+  color: var(--gold-deep);
+}
+.expo__rule {
+  width: 64px;
+  height: 3px;
+  margin: 26px 0 18px;
+  background: var(--gold);
+}
+.expo__sub {
+  margin: 0;
+  font: 500 0.8rem var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.expo__oeuvre {
+  position: relative;
+  margin: 0;
+}
+.expo__oeuvre--l {
+  width: 100%;
+  align-self: center;
+}
+.expo__oeuvre--m {
+  width: 82%;
+  align-self: flex-start;
+}
+.expo__oeuvre--s {
+  width: 64%;
+  align-self: flex-end;
+}
+.expo__oeuvre--duo {
+  width: 100%;
+  align-self: center;
+}
+.expo__photos {
+  display: grid;
+  gap: clamp(14px, 2.4vw, 40px);
+}
+/* Duo : une grande œuvre, et la seconde, plus petite, accrochée à côté (dessous à droite sur téléphone). */
+.expo__oeuvre--duo .expo__photos > :last-child {
+  width: 55%;
+  justify-self: end;
+}
+@media (min-width: 900px) {
+  .expo__oeuvre--duo .expo__photos {
+    grid-template-columns: 1fr 0.42fr;
+    align-items: end;
+  }
+  .expo__oeuvre--duo .expo__photos > :last-child {
+    width: auto;
+  }
+  /* Duo : le cartel est accroché sous la petite photo (à droite, ou à gauche si le duo est inversé). */
+  .expo__oeuvre--duo .expo__cartel {
+    position: static;
+    margin: 18px 0 0 auto;
+  }
+  .expo__oeuvre--inv .expo__cartel {
+    margin-left: 0;
+  }
+  /* Duo inversé (un sur deux, voir CabinetPage.jsx) : petite photo à gauche. */
+  .expo__oeuvre--inv .expo__photos {
+    grid-template-columns: 0.42fr 1fr;
+  }
+  .expo__oeuvre--inv .expo__photos > :last-child {
+    order: -1;
+  }
+}
+/* Spot de musée : un faisceau chaud qui éclaire le mur autour de l'œuvre. */
+.expo__oeuvre::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -22%;
+  z-index: 0;
+  width: 180%;
+  height: 140%;
+  background: radial-gradient(46% 44% at 50% 32%, rgba(255, 246, 226, 0.95), rgba(255, 246, 226, 0) 70%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+/* Tirage sans cadre, angles droits, ombre douce comme accroché à quelques centimètres du mur. */
+.expo__photo {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--stone-2);
+  box-shadow:
+    0 1px 2px rgba(15, 14, 12, 0.12),
+    14px 22px 38px rgba(15, 14, 12, 0.18);
+}
+.expo__photo picture,
+.expo__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.expo__photo img {
+  object-fit: cover;
+}
+/* Cartel : petite plaque blanche, numéro doré, titre, une ligne en gris. */
+.expo__cartel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  max-width: 230px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  background: #fbfaf7;
+  box-shadow: 0 1px 3px rgba(15, 14, 12, 0.12);
+}
+.expo__cartel strong {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.expo__cartel span {
+  color: var(--mute);
+}
+.expo__cartel .expo__n {
+  font: 500 0.7rem var(--mono);
+  color: var(--gold-deep);
+}
+.expo__fin {
+  display: grid;
+  gap: 28px;
+  justify-items: center;
+  text-align: center;
+}
+
+/* Ordinateur : le cartel est accroché sur le mur à côté de l'œuvre, à hauteur de main
+   (à droite, sauf pour les petites œuvres de droite où il passe à gauche). */
+@media (min-width: 900px) {
+  .expo__oeuvre--l {
+    width: min(44vw, 640px);
+  }
+  .expo__oeuvre--m {
+    width: min(34vw, 500px);
+  }
+  .expo__oeuvre--s {
+    width: min(26vw, 380px);
+  }
+  .expo__oeuvre--duo {
+    width: min(66vw, 960px);
+  }
+  .expo__cartel {
+    position: absolute;
+    bottom: 12%;
+    left: calc(100% + 34px);
+    margin: 0;
+  }
+  .expo__oeuvre--s .expo__cartel {
+    left: auto;
+    right: calc(100% + 34px);
+  }
 }

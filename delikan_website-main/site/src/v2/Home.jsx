@@ -1,44 +1,12 @@
-import { useEffect, useState } from 'react'
-import { CABINET, FAQ, HOURS } from '../data'
+import { CABINET, FAQ } from '../data'
 import { linkProps } from '../router'
 import Picture from '../components/Picture'
-import { BookBtn, Btn, GpsList, Pop, Split, Tag, WeekHours } from './ui'
-import { Faq, Grow, Journey, More } from './scenes'
+import { BookBtn, Btn, Split, Tag } from './ui'
+import Infos from './Infos'
+import { Faq, Grow, More } from './scenes'
 import { GrowFilm } from './media'
 
-const JOURNEY = [
-  {
-    title: 'Vous prenez rendez-vous',
-    text: 'En ligne sur Doctolib, à toute heure, ou par téléphone auprès du secrétariat. Pour une urgence, appelez directement le cabinet.',
-    img: 'accueil',
-    alt: 'L’accueil du cabinet',
-  },
-  {
-    title: 'Un premier bilan complet',
-    text: 'Examen, écoute de vos attentes et, si besoin, radio 3D au cabinet : on mesure précisément la situation avant de proposer quoi que ce soit.',
-    img: 'controle',
-    alt: 'Examen de contrôle au miroir dentaire',
-  },
-  {
-    title: 'Un plan clair, un devis écrit',
-    text: 'Les options vous sont expliquées simplement, avec leurs avantages, leurs limites et leur coût. La décision vous appartient.',
-    img: 'radio',
-    alt: 'La radio 3D du cabinet',
-  },
-  {
-    title: 'Les soins, puis le suivi',
-    text: 'Chaque étape est réalisée au cabinet par le Dr Delikan, chirurgie comprise. Des contrôles réguliers font durer le résultat.',
-    img: 'soins-2',
-    alt: 'La salle de soins',
-    link: linkProps('implantologie'),
-    linkLabel: 'En savoir plus',
-  },
-]
-
 export default function Home() {
-  const [today, setToday] = useState(null)
-  useEffect(() => setToday(HOURS[(new Date().getDay() + 6) % 7]), [])
-
   return (
     <>
       {/* 1. Premier écran : la photo en fond sur tout l'écran, le texte en clair par-dessus. */}
@@ -47,6 +15,7 @@ export default function Home() {
           <div data-parallax className="hero2__parallax">
             <Picture
               name="hero"
+              mobile="hero-mobile"
               alt="Le Dr Delikan explique une radiographie panoramique à un patient"
               eager
               sizes="100vw"
@@ -77,59 +46,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Infos pratiques, en grille (comme la grille de logos du site de référence). */}
-      <section className="infos2">
-        <div className="infos2__wrap">
-          <div className="infos2__grid">
-            <div data-reveal>
-              <Pop
-                label="Choisir une application d’itinéraire"
-                trigger={
-                  <>
-                    <strong>{CABINET.street}</strong>
-                    <Tag>{CABINET.city} · Itinéraire ↓</Tag>
-                  </>
-                }
-              >
-                <Tag>Ouvrir l’itinéraire avec</Tag>
-                <GpsList />
-              </Pop>
-            </div>
-            <div data-reveal data-delay="0.08">
-              <Pop
-                label="Horaires de la semaine"
-                trigger={
-                  <>
-                    <strong>{today ? today.time : '8h30 – 13h00'}</strong>
-                    <Tag>Aujourd’hui{today ? ` · ${today.day}` : ''} · Semaine ↓</Tag>
-                  </>
-                }
-              >
-                <Tag>Horaires d’ouverture</Tag>
-                <WeekHours />
-              </Pop>
-            </div>
-            <a href={CABINET.phoneHref} data-reveal data-delay="0.16">
-              <strong>{CABINET.phone}</strong>
-              <Tag>Secrétariat</Tag>
-            </a>
-            <a href={CABINET.doctolib} target="_blank" rel="noreferrer" data-reveal data-delay="0.24">
-              <strong>Doctolib</strong>
-              <Tag>Rendez-vous en ligne ↗</Tag>
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* 2. Infos pratiques : tout ce qu'il faut pour venir ou joindre le cabinet. */}
+      <Infos />
 
-      {/* 3. Le parcours du patient. */}
-      <section className="parcours" data-tone="dark">
-        <h2 className="condensed parcours__title" data-lines>
-          Votre parcours
-        </h2>
-        <Journey steps={JOURNEY} thread />
-      </section>
-
-      {/* 4. Le film de l'implant s'ouvre jusqu'à remplir l'écran. */}
+      {/* 3. Le film de l'implant s'ouvre jusqu'à remplir l'écran. */}
       <Grow
         media={<GrowFilm />}
       >
@@ -137,12 +57,13 @@ export default function Home() {
           L’implant remplace la racine, le pilier traverse la gencive, la couronne reforme la dent. Le traitement est
           réalisé au cabinet, du bilan en 3D jusqu’au suivi.
         </p>
-        <Btn variant="ghost" {...linkProps('implantologie')}>
+        {/* Bouton doré, comme les boutons principaux du site, pour qu'on le voie à la fin du film. */}
+        <Btn variant="gold" {...linkProps('implantologie')}>
           En savoir plus
         </Btn>
       </Grow>
 
-      {/* 5. Questions fréquentes. */}
+      {/* 4. Questions fréquentes. */}
       <section className="faqs" id="faq-accueil">
         <Split
           aside={

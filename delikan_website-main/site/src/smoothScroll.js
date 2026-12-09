@@ -40,7 +40,9 @@ export function setScrollLocked(locked) {
 export function scrollToId(id) {
   const target = id === 'top' ? 0 : document.getElementById(id)
   if (target === null) return
-  if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.4 })
+  // Un élément peut demander de l'espace au-dessus de lui (scroll-margin-top en CSS), pour ne pas finir sous la barre.
+  const margin = target ? parseFloat(getComputedStyle(target).scrollMarginTop) || 0 : 0
+  if (lenis) lenis.scrollTo(target, { offset: -margin, duration: 1.4 })
   else if (id === 'top') window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
   else target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
 }
